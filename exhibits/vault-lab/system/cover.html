@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" data-card-w="960">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Vault Lab Design System</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);overflow:hidden}.cover{position:relative;width:960px;height:320px;overflow:hidden}.band{position:absolute;left:0;top:0;width:960px;height:112px}.band svg{display:block;width:960px;height:112px}.deep{fill:var(--ink)}.hard{fill:var(--vl-accent)}.far{fill:var(--po-far)}.mid{fill:var(--po-mid)}.blk{rx:var(--radius-panel)}.ring{fill:none;stroke:var(--po-far);stroke-width:2px}.core{fill:var(--vl-accent)}.words{position:absolute;left:var(--space-24);right:var(--space-24);bottom:var(--space-24)}.name{margin:0;font-size:64px;line-height:.95;font-weight:800;font-stretch:112%;letter-spacing:-.01em;color:var(--ink)}.tag{margin:var(--space-8)0 0 2px;font-size:14px;line-height:20px;color:var(--quiet);max-width:440px}</style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      ink 320x126 (the deep block, first and largest) with vl-accent 320x126 under it, offset 8px right and down (the main button's hard shadow) · po-far 256x134 · po-mid 328x134 bleeding off the right edge · all bleed off the top: about 46% of the band
+  arrangement the top-band skeleton (the name is too wide for the 440px zone at 64px); a strip of unequal bands, space-24 apart, bottoms on one line at 112 (ink at 104 so its hard shadow shows)
+  pattern     a literal motif, the hatch: three rings at a space-16 pitch (r 16, 32, 48) in po-far round an vl-accent core of r 8, cut into the po-mid block, as the header mark puts an accent core inside its ring
+  scales      gaps space-24 and space-32; ring pitch space-16; offset space-8; corners radius-panel (22px)
+-->
+<defs><clipPath id="cv-mid"><rect x="656" y="-22" width="328" height="134" rx="22"></rect></clipPath></defs>
+<rect class="hard blk" x="32" y="-14" width="320" height="126" rx="22"></rect>
+<rect class="deep blk" x="24" y="-22" width="320" height="126" rx="22"></rect>
+<rect class="far blk" x="376" y="-22" width="256" height="134" rx="22"></rect>
+<rect class="mid blk" x="656" y="-22" width="328" height="134" rx="22"></rect>
+<g clip-path="url(#cv-mid)">
+<circle class="ring" cx="808" cy="56" r="16"></circle>
+<circle class="ring" cx="808" cy="56" r="32"></circle>
+<circle class="ring" cx="808" cy="56" r="48"></circle>
+<circle class="core" cx="808" cy="56" r="8"></circle>
+</g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Vault Lab<br>Design System</h1>
+<p class="tag">Light glass, drawn slabs, and plain facts on solid panels.</p>
+</div>
+</div>
+<script>!function(){if(window.parent!==window){var n=+document.documentElement.getAttribute("data-card-w")||960;t(),window.addEventListener("resize",t)}function t(){document.documentElement.style.zoom=Math.min(1,window.innerWidth/n)}}();</script>
+<script>!function(){if(window.parent!==window){document.documentElement.classList.add("embedded");var e=!1;requestAnimationFrame((function(){requestAnimationFrame(t)})),setTimeout(t,1500);try{window.dispatchEvent(new Event("resize"))}catch(e){}}function t(){if(!e){e=!0;try{window.parent.postMessage({rh:"ready"},"*")}catch(e){}}}}();</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reading the packs: a collector's read of Fracta</title>
+<style>:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#1d1b17;--ink2:#4a453c;--mute:#756e61;--line:#e2d9c6;--line2:#d3c8b0;--green:#0f6b52;--green-s:#0f7a5a;--amber:#e07b39;--amber-ink:#9a4a17;--soft:#eaf3ee;--warm:#fbeee3;--common:#8a8476;--rare:#2f6fae;--epic:#7a4bb0;--legendary:#b8860b;--grail:#0f6b52;--r:10px;--sans:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--green)}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}.mono{font-family:var(--mono);font-size:.86em}h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}h2{font-size:28px}h3{font-size:17px}p{margin:.5em 0}small,.note{color:var(--mute);font-size:12.5px}.kicker{font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}nav.top{position:sticky;top:0;z-index:5;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}nav.top .wrap{display:flex;gap:18px;align-items:center;height:46px;overflow-x:auto;white-space:nowrap}nav.top b{font-size:13px;margin-right:auto}nav.top a{font-size:13px;color:var(--ink2);text-decoration:none}nav.top a:hover{color:var(--green)}.hero{padding:56px 22px 30px;display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center}.hero h1{font-size:38px;margin:12px 0 14px}.hero .lede{font-size:17px;color:var(--ink2);max-width:560px}.byline{margin-top:16px;font-size:13px;color:var(--mute)}.slab-illo{justify-self:center}.slab-illo svg{width:280px;height:auto;display:block}.slab-illo .float{animation:float 6s ease-in-out infinite;transform-origin:center}@keyframes float{0%,to{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}.slab{background:var(--card);border:1px solid var(--line2);border-radius:14px;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.03)}.slab>.label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:linear-gradient(#fffdf8,#f8f3e8);border-radius:14px 14px 0 0}.slab>.label .grade{font-family:var(--mono);letter-spacing:0;color:var(--green);font-size:12px;text-transform:none}.slab>.body{padding:16px 18px}.inshort{border:1.5px solid var(--green);background:var(--soft);border-radius:var(--r);padding:16px 18px;margin:18px 0}.inshort .v-h{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px;display:flex;gap:8px;align-items:center}.inshort p{margin:.2em 0;font-size:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 6px}.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px}.stat .n{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}.stat .t{font-size:13px;color:var(--ink2);line-height:1.35}.stat .s{font-size:11.5px;color:var(--mute);margin-top:6px}section.wrap{padding:64px 22px 10px}.sec-head{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:start;margin-bottom:22px}.sec-head>p{padding-top:20px}.sec-head p{color:var(--ink2);margin:0}.chip{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--sans);letter-spacing:.04em;padding:5px 8px 5px 7px;border-radius:999px;border:1px solid currentColor;background:#fff;white-space:nowrap}.chip i{width:8px;height:8px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.c-common{color:var(--common)}.c-rare{color:var(--rare)}.c-epic{color:var(--epic)}.c-legendary{color:var(--legendary)}.c-grail{color:var(--grail)}.legend-tiers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);margin:-4px 0 14px}.opps{display:flex;flex-direction:column;gap:10px}details.opp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,box-shadow .2s}details.opp[open]{border-color:var(--line2);box-shadow:0 6px 24px -14px rgba(40,30,10,.25)}details.opp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto 18px;gap:14px;align-items:center;padding:14px 16px}details.opp summary::-webkit-details-marker{display:none}.opp .num{font:700 13px/1 var(--mono);color:var(--mute)}.opp .ttl{font-weight:650;font-size:15.5px}.opp .sub{font-size:13px;color:var(--ink2);margin-top:2px}.opp .chev{width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}details.opp[open] .chev{transform:rotate(-135deg);margin-top:4px}.opp .inner{padding:0 16px 16px 64px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}.opp .inner h4{margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.opp .inner .full{grid-column:1/-1}.star{color:var(--legendary)}.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}.ba .tag{font:700 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:5px}.ba .asis .tag{background:#eee8db;color:var(--ink2)}.ba .could .tag{background:var(--green);color:#fff}.mock{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;font-size:14px}.mock .price{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:10px}.mock .big{font-size:24px;font-weight:700;letter-spacing:-.02em}.mock .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px}.mock .row span:last-child{font-weight:600;text-align:right}.mock .hl{background:var(--soft);border-radius:6px;padding:5px 8px;margin:0-8px}.mock .faint{color:var(--mute)}.mock .new{font:700 9.5px/1 var(--sans);color:var(--green);border:1px solid var(--green);border-radius:4px;padding:2px 4px;margin-left:6px;vertical-align:2px}.oddsbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0 4px}.oddsbar div{height:100%}.sm-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 10px;flex-wrap:wrap}.sm-head h3{max-width:620px}.key{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);align-items:center;flex-wrap:wrap}.key i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}.grid-sm{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.sm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 8px;position:relative}.sm .h{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.sm .h b{font:700 12px/1 var(--mono);color:var(--green)}.sm .h span{font-size:11.5px;color:var(--ink2);text-align:right;line-height:1.2}.sm svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}.sm .foot{font-size:11.5px;color:var(--mute);margin-top:2px}.sm.flag{border-color:var(--amber)}.tablev{margin-top:10px}.tablev summary{cursor:pointer;font-size:12.5px;color:var(--green);display:inline-block}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px;background:var(--card)}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}.tscroll{overflow-x:auto}.working{font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:12px 14px;line-height:1.7;overflow-x:auto;white-space:pre}.working .c{color:var(--mute)}.working .r{color:var(--green);font-weight:700}.working .a{color:var(--amber-ink);font-weight:700}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ledger .row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.ledger .row:last-child{border-bottom:0}.ledger .row span:last-child{font-family:var(--mono);font-weight:600}.ledger .tot{font-weight:700}.qpair{display:grid;grid-template-columns:1fr 34px 1fr;gap:8px;align-items:stretch;margin-bottom:12px}.q{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:13.5px}.q cite{display:block;font-style:normal;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}.vs{display:grid;place-items:center;font:700 11px/1 var(--mono);color:var(--amber-ink)}.mapwrap{position:relative}.mapwrap svg{width:100%;height:auto;display:block}.mapscroll{overflow-x:auto}.maphint{display:none}.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:7px;max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;z-index:3}.tip.on{opacity:1;transform:none}.tip b{display:block;margin-bottom:2px}ol.callouts{list-style:none;padding:0;margin:0;counter-reset:c;display:grid;grid-template-columns:1fr 1fr;gap:10px}ol.callouts li{counter-increment:c;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 12px 48px;position:relative;font-size:14px}ol.callouts li::before{content:counter(c);position:absolute;left:13px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font:700 12px/24px var(--sans);text-align:center}ol.callouts li b{display:block}.pass{color:var(--green);font-weight:700}.warnx{color:var(--amber-ink);font-weight:700}details.more{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 16px;margin-top:12px}details.more summary{cursor:pointer;padding:13px 0;font-weight:650;list-style:none}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"+";float:right;color:var(--mute);font-weight:400}details.more[open] summary::after{content:"−"}details.more>div{padding-bottom:14px;font-size:14px}footer{padding:40px 0 60px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:46px}.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}.bar-grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.in .bar-grow{transform:scaleX(1)}@media (prefers-reduced-motion:reduce){.rv,.bar-grow{opacity:1!important;transform:none!important;transition:none!important}.slab-illo .float{animation:none}html{scroll-behavior:auto}}@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}.hero h1{font-size:28px}section.wrap{padding-top:48px}.sec-head{gap:8px}.sec-head>p{padding-top:0}nav.top .wrap{height:auto;flex-wrap:wrap;gap:6px 14px;padding-top:9px;padding-bottom:9px;overflow-x:visible}nav.top b{display:none}.working{white-space:pre-wrap;overflow-wrap:anywhere}.mapscroll svg{min-width:680px}.maphint{display:block}.mock .row{flex-wrap:wrap}table.wraps th,table.wraps td{white-space:normal}.slab-illo{display:none}.stats{grid-template-columns:1fr 1fr}.sec-head,.cols2,.cols3,.ba{grid-template-columns:1fr}.grid-sm{grid-template-columns:repeat(2,1fr)}.opp .inner{grid-template-columns:1fr;padding-left:16px}details.opp summary{grid-template-columns:26px 1fr 18px}details.opp summary .chip{grid-column:2;justify-self:start}ol.callouts{grid-template-columns:1fr}.qpair{grid-template-columns:1fr}.vs{padding:2px 0}}@media print{nav.top{display:none}.rv{opacity:1;transform:none}details{open:true}}</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <b>Reading the packs</b>
+  <a href="#opps">Opportunities</a>
+  <a href="#econ">Economics</a>
+  <a href="#fair">Fairness</a>
+  <a href="#market">Market</a>
+  <a href="#site">Site notes</a>
+  <a href="#method">Method</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div class="rv">
+    <div class="kicker">A collector's read of Fracta's pack pages</div>
+    <h1>Fracta's numbers reconcile.<br>Three more printed numbers would make that lead hard to copy.</h1>
+    <p class="lede">Every live pack page was read on 8 December 2026 and the figures here were computed from them, then set beside the pack, vault and pricing players around Fracta. This is what checks out, and nine changes I would test.</p>
+    <div class="byline">Martin Pham &middot; Read from public pack pages on 8 December 2026 &middot; 10 live packs, 29 listings, 14 competitors</div>
+  </div>
+  <div class="slab-illo" aria-hidden="true">
+    <svg viewBox="0 0 280 330">
+      <g class="float">
+        <rect x="30" y="14" width="220" height="300" rx="16" fill="#fffdf8" stroke="#cfc3a8" stroke-width="2"/>
+        <rect x="44" y="28" width="192" height="46" rx="7" fill="#0f6b52"/>
+        <text x="58" y="49" fill="#fff" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing="1">PACK READ</text>
+        <text x="58" y="64" fill="#cfe7dc" font-family="ui-monospace,Menlo,monospace" font-size="9.5">08.12.26</text>
+        <rect x="44" y="86" width="192" height="214" rx="9" fill="#f3ecdd" stroke="#e2d9c6"/>
+        <g transform="translate(140 193)">
+          <rect x="-58" y="-82" width="116" height="164" rx="8" fill="#fff" stroke="#d3c8b0"/>
+          <circle cx="0" cy="-16" r="30" fill="none" stroke="#0f7a5a" stroke-width="2"/>
+          <path d="M-30 -16h60M0 -46v60" stroke="#0f7a5a" stroke-width="1.2" opacity=".4"/>
+          <path d="M-14 -16l9 9 19-21" fill="none" stroke="#0f7a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-42" y="30" width="84" height="6" rx="3" fill="#e2d9c6"/>
+          <rect x="-42" y="30" width="62" height="6" rx="3" fill="#0f7a5a"/>
+          <rect x="-42" y="44" width="84" height="6" rx="3" fill="#e2d9c6"/>
+          <rect x="-42" y="44" width="50" height="6" rx="3" fill="#e07b39"/>
+          <text x="0" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#756e61">SHOWN vs AT FMV</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="inshort rv">
+    <div class="v-h">In short</div>
+    <p>Fracta publishes more than anyone else selling packs in Australia, and its numbers reconcile. There are three places where one more printed number would close the gap between what a collector reads and what the pool holds: seller-set values, chase cards that are rarely reached, and pages that describe the same rule in two ways. All three are cheap to add and would extend a lead Fracta already has.</p>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat"><div class="n">10 / 10</div><div class="t">odds tables add up to exactly 100.000%</div><div class="s">every live pack</div></div>
+    <div class="stat"><div class="n">9 / 10</div><div class="t">"Avg next pull value" recomputes to the cent</div><div class="s">the 10th is out by 3 cents</div></div>
+    <div class="stat"><div class="n">+15%</div><div class="t">median seller-set price over the fair market value (FMV) Fracta shows on its listing pages</div><div class="s">642 pool items with both values</div></div>
+    <div class="stat"><div class="n">70–94%</div><div class="t">of pulls are worth less than the pack price</div><div class="s">the shape of any pack; the page says "most" and prints no number</div></div>
+  </div>
+</div>
+
+<!-- OPPORTUNITIES -->
+<section id="opps" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">01 &middot; Pull list</div><h2>Nine changes I would test</h2></div>
+    <p>Ranked by what they are worth to Fracta. Effort is graded like pack tiers. Each one is grounded in something already on the site and is offered as a question to test on a trial day.</p>
+  </div>
+  <div class="legend-tiers rv">
+    <span class="chip c-common"><i></i>Common</span> days of work
+    <span class="chip c-rare"><i></i>Rare</span> a product call, data in hand
+    <span class="chip c-epic"><i></i>Epic</span> a multi-week project
+    <span style="margin-left:6px"><span class="star">&#9733;</span> my first three</span>
+  </div>
+  <div class="opps" id="oppList"></div>
+
+  <h3 class="rv" style="margin:34px 0 4px">As-is vs could-be: the pack value panel</h3>
+  <p class="note rv" style="margin-bottom:12px">Pack J (A$100). Left is what the page shows today, rebuilt as a plain mock rather than a screenshot. Right adds changes 1, 2 and 4 using numbers Fracta already holds.</p>
+  <div class="ba rv">
+    <div class="asis">
+      <span class="tag">As is</span>
+      <div class="mock" style="margin-top:8px">
+        <div class="price"><span>Pack price</span><span class="big">A$100.00</span></div>
+        <div class="row"><span>Avg next pull value</span><span>A$98.14</span></div>
+        <div class="row faint"><span>Most pulls land below it and a few land well above.</span><span></span></div>
+        <div class="oddsbar" aria-hidden="true">
+          <div style="width:76.99%;background:var(--common)"></div><div style="width:18.8%;background:var(--rare)"></div><div style="width:3.9%;background:var(--epic)"></div><div style="width:.31%;background:var(--legendary)"></div>
+        </div>
+        <div class="row faint"><span>Pull rates (table collapsed)</span><span>View odds &#9662;</span></div>
+        <div class="row"><span>Instant buyback</span><span>85% in credits</span></div>
+      </div>
+    </div>
+    <div class="could">
+      <span class="tag">Could be</span>
+      <div class="mock" style="margin-top:8px">
+        <div class="price"><span>Pack price</span><span class="big">A$100.00</span></div>
+        <div class="row"><span>Avg next pull value</span><span>A$98.14</span></div>
+        <div class="row hl"><span>Valued at listed FMV<span class="new">NEW</span></span><span>A$78.91</span></div>
+        <div class="row hl"><span>Pulls worth less than the price<span class="new">NEW</span></span><span>75 in 100</span></div>
+        <div class="row hl"><span>Chance any Grail is pulled if all 105 packs sell<span class="new">NEW</span></span><span>about 1 in 90</span></div>
+        <div class="row hl"><span>If a listing closes when a tier empties: Common runs out<span class="new">NEW</span></span><span>in about 44 pulls</span></div>
+        <div class="oddsbar" aria-hidden="true">
+          <div style="width:76.99%;background:var(--common)"></div><div style="width:18.8%;background:var(--rare)"></div><div style="width:3.9%;background:var(--epic)"></div><div style="width:.31%;background:var(--legendary)"></div>
+        </div>
+        <div class="row"><span>Pull rates (table open by default)</span><span>Common 77 &middot; Rare 18.8 &middot; Epic 3.9 &middot; Leg 0.3 &middot; Grail 0.01%</span></div>
+        <div class="row"><span>Instant buyback</span><span>85% in credits, or list at FMV</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note rv" style="margin-top:12px">The two chase-card lines use different assumptions, and each says which. If a listing does close when Common runs out, the chance of a Grail before then is nearer 1 in 210. Which closing rule is live is a question for Fracta (see &ldquo;Where two pages say different things&rdquo; below).</p>
+</section>
+
+<!-- ECONOMICS -->
+<section id="econ" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">02 &middot; What's in the pack</div><h2>How the money moves</h2></div>
+    <p>Fracta is a peer-to-peer marketplace. Sellers build the packs, hold the stock and fund the buyback; Fracta runs the rails. That keeps supply capital-light, and it makes a buyer's trust in each pack the thing Fracta has to protect.</p>
+  </div>
+
+  <div class="sm-head rv">
+    <h3>Value per A$1 spent: as shown vs valued at the FMV on Fracta's listing pages</h3>
+    <div class="key"><span><i style="background:var(--green-s)"></i>As shown</span><span><i style="background:var(--amber)"></i>At FMV</span><span><i style="background:none;border-left:2px dashed var(--ink2);width:2px;height:12px"></i>75% floor &middot; price</span></div>
+  </div>
+  <p class="note rv" style="margin:-4px 0 12px">One panel per live pack, same scale (0 to 110% of price). Packs are lettered by price, and nothing else about a pack or its seller is shown. Hover a bar for the figures.</p>
+  <div class="grid-sm rv" id="smEV"></div>
+  <details class="tablev rv"><summary>Show as a table</summary><div class="tscroll"><table id="tEV"></table></div></details>
+
+  <h3 class="rv" style="margin:30px 0 10px">The working, for one pack</h3>
+  <div class="cols2">
+    <div class="working rv"><span class="c">Pack J &middot; A$100 &middot; 105 packs left</span>
+EV = &Sigma; tier rate &times; mean value of slots left in tier
+   <span class="c">value = seller price where set, else FMV</span>
+   = <span class="r">A$98.14</span>   <span class="c">&larr; matches the page to the cent</span>
+
+Swap seller prices for FMV where FMV exists:
+   = <span class="a">A$78.91</span>   <span class="c">78.9% of price</span>
+
+Gap = 98.14 &minus; 78.91 = <span class="a">19.2 points</span>
+   <span class="c">still above the 75% listing floor</span></div>
+    <div class="rv">
+      <p style="margin-top:0">The page's number is right. The two figures differ in one input: where a seller sets a price, that price is used, and across all ten pools those prices sit a median <b>15% above</b> the FMV Fracta shows on its listing pages. In the widest cases a seller-set value is many times the listed FMV for the same item.</p>
+      <p>The FAQ and the pool labels describe values in two ways: recent sales in one, seller-set in the other. Printing both numbers settles it, and gives Fracta a disclosure nobody else in the category has.</p>
+      <p class="note">Value at FMV is my sensitivity test, computed from figures on the public pages. Fracta does not publish it. Slots with no FMV keep the seller price, so it understates the gap.</p>
+    </div>
+  </div>
+
+  <div class="cols2" style="margin-top:26px">
+    <div class="slab rv">
+      <div class="label"><span>One A$100 pack, followed through</span><span class="grade">Pack F</span></div>
+      <div class="body ledger">
+        <div class="row"><span>Buyer pays</span><span>A$100.00</span></div>
+        <div class="row"><span>Shown value of the average pull</span><span>A$98.65</span></div>
+        <div class="row"><span>Same pull at FMV</span><span>A$88.64</span></div>
+        <div class="row"><span>Chance the pull is worth less than A$100</span><span>70.9%</span></div>
+        <div class="row"><span>If the buyer takes buyback: credits back (85% &times; 98.65)</span><span>A$83.85</span></div>
+        <div class="row"><span>Seller keeps cash and gets the card back to relist</span><span>~A$16</span></div>
+        <div class="row tot"><span>Fracta's take (fees schedule not public; assumed 5–10%)</span><span>A$5–10</span></div>
+      </div>
+    </div>
+    <div class="slab rv">
+      <div class="label"><span>The credits loop</span><span class="grade">GMV per A$1 of cash</span></div>
+      <div class="body">
+        <p style="margin-top:0;font-size:14px">If a share <i>r</i> of pulls is sold back at 85% and the credits are spent on more packs, every cash dollar supports <span class="mono">1 / (1 &minus; 0.85r)</span> of pack sales.</p>
+        <svg id="loop" viewBox="0 0 420 160" style="width:100%;height:auto" role="img" aria-label="GMV multiplier by buyback uptake: 25% gives 1.27 times, 50% gives 1.74 times, 79% gives 3.05 times, 100% gives 6.7 times"></svg>
+        <p class="note">Fracta's real uptake is not public. 79% is a third-party estimate for a US rival, not Fracta data. The loop is good for sales, and credits-only with auto-buyback off by default are the right calls.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="more rv"><summary>Seven revenue lines, by confidence</summary><div>
+    <div class="tscroll"><table class="wraps">
+      <tr><th>Stream</th><th style="text-align:left">Evidence</th><th style="text-align:left">Confidence</th></tr>
+      <tr><td>~7% uplift on regular listings</td><td style="text-align:left;white-space:normal">Shown price = seller price &times; 1.07 on all 29 listings; sellers pay "0% selling fees"</td><td style="text-align:left">Inferred, high</td></tr>
+      <tr><td>Take on packs and slabs</td><td style="text-align:left;white-space:normal">Terms point to a Fees Schedule that is not public</td><td style="text-align:left">Assumed 5–10%</td></tr>
+      <tr><td>Fracta's own-stock packs</td><td style="text-align:left;white-space:normal">FAQ and Terms mention own stock</td><td style="text-align:left">Exists, size unknown</td></tr>
+      <tr><td>Credits float and breakage</td><td style="text-align:left;white-space:normal">Credits cannot be cashed out; expiry at least 3 years</td><td style="text-align:left">Structural, small</td></tr>
+      <tr><td>Postage margin</td><td style="text-align:left;white-space:normal">Flat A$15 to the buyer; Fracta buys every label</td><td style="text-align:left">Possible, unverified</td></tr>
+      <tr><td>Seller penalty fees</td><td style="text-align:left;white-space:normal">Late, cancellation and dispute fees</td><td style="text-align:left">Behavioural, not material</td></tr>
+      <tr><td>Already in the Terms, not live</td><td style="text-align:left;white-space:normal">Membership tiers, enhanced placement, paid API</td><td style="text-align:left">Optional upside</td></tr>
+    </table></div>
+  </div></details>
+</section>
+
+<!-- FAIRNESS -->
+<section id="fair" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">03 &middot; Pull rates</div><h2>Provably fair. What a collector still cannot see.</h2></div>
+    <p>The draw is verifiable in the browser and the odds add up. Three things a collector cannot yet read off the page: how likely the chase card is, how often a pull is worth less than the price, and how much of the pool will be opened.</p>
+  </div>
+
+  <div class="sm-head rv">
+    <h3>Share of pulls worth less than the pack price</h3>
+    <div class="key"><span><i style="background:var(--green-s)"></i>Below price</span><span><i style="background:var(--line2)"></i>At or above</span></div>
+  </div>
+  <div class="grid-sm rv" id="smBelow"></div>
+  <p class="note rv" style="margin:10px 0 0">This is the shape of every pack with a few high-value cards. The sample list on this site's own odds lab page has 70% of its slots below the price. The only point is that the number is not printed.</p>
+
+  <div class="sm-head rv">
+    <h3>If the terms are applied as written: how much of what is left would be opened</h3>
+    <div class="key"><span><i style="background:var(--green-s)"></i>Opened before a tier runs out</span><span><i style="background:var(--line2)"></i>Not opened</span></div>
+  </div>
+  <p class="note rv" style="margin:-4px 0 12px">The Terms close a listing when any tier is empty, and on these odds the first tier runs out long before the pack sells out. The provably fair page says something else: "A tier with no slots left is skipped and the rest are rescaled". If that is the live rule, these packs sell through and this chart does not apply. Which rule is live? Expected values, so read them as "about".</p>
+  <div class="grid-sm rv" id="smClose"></div>
+  <details class="tablev rv"><summary>Show as a table</summary><div class="tscroll"><table id="tFair"></table></div></details>
+
+  <div class="cols3" style="margin-top:26px">
+    <div class="slab rv"><div class="label"><span>Chase cards</span><span class="grade">Pack F</span></div><div class="body">
+      <div style="font-size:30px;font-weight:700;letter-spacing:-.03em">0.001</div>
+      <p style="margin:2px 0 0;font-size:14px">Grails expected across every remaining pack of pack F, from a pool whose Grail slots lead the art and the top of "What's inside". Across the ten packs the figure runs from 0.001 to 0.5, so chase cards are rarely reached.</p>
+    </div></div>
+    <div class="slab rv"><div class="label"><span>What checks out</span><span class="grade">Pass</span></div><div class="body" style="font-size:14px">
+      <p style="margin-top:0"><span class="pass">&#10003;</span> Odds sum to 100.000% on every pack</p>
+      <p><span class="pass">&#10003;</span> EV matches to the cent on 9 of 10; the 10th is out by 3 cents</p>
+      <p><span class="pass">&#10003;</span> Every pack clears the 75% EV floor</p>
+      <p style="margin-bottom:0"><span class="pass">&#10003;</span> No item priced outside its tier's range</p>
+    </div></div>
+    <div class="slab rv"><div class="label"><span>What the proof doesn't cover</span><span class="grade">Open</span></div><div class="body" style="font-size:14px">
+      <p style="margin-top:0">The commitment covers the draw, not which card sits in each slot, so two cards in the same tier could be swapped. Fracta says so itself.</p>
+      <p style="margin-bottom:0">An external anchor (emailed hashes, a public daily digest) and a per-tier commitment to the cards would close both gaps.</p>
+    </div></div>
+  </div>
+
+  <h3 class="rv" style="margin:30px 0 12px">Where two pages say different things</h3>
+  <div class="rv">
+    <div class="qpair"><div class="q"><cite>Terms 4.3</cite>"The odds table shown on a listing is fixed for the life of that listing and does not change as items are drawn."</div><div class="vs">vs</div><div class="q"><cite>Provably fair page</cite>"A tier with no slots left is skipped and the rest are rescaled, which is why a pack page shows live pull rates."</div></div>
+    <div class="qpair"><div class="q"><cite>FAQ</cite>"Buy-back options are available for all products."</div><div class="vs">vs</div><div class="q"><cite>Buyback page</cite>"Some mystery packs and slabs carry a buyback offer." Regular listings have none.</div></div>
+    <div class="qpair"><div class="q"><cite>FAQ</cite>"Every value you see comes from real recent sales …"</div><div class="vs">vs</div><div class="q"><cite>Pack pools</cite>Values marked "*Seller set price", used in EV and the buyback base.</div></div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">04 &middot; The table</div><h2>Who else is in the game</h2></div>
+    <p>Pack buyers trade off two things: can I trust what I'm buying, and how easily do I get value back out. Fracta leads on the first and trails on the second, and in Australia that is probably the right corner to be in.</p>
+  </div>
+  <div class="slab rv">
+    <div class="label"><span>Positioning map</span><span class="grade">my placement, from public evidence</span></div>
+    <div class="body mapwrap">
+      <p class="note maphint" style="margin:0 0 6px">Scroll the map sideways to read it.</p>
+      <div class="mapscroll"><svg id="map" viewBox="0 0 760 420" role="img" aria-label="Positioning map of transparency against exit liquidity. Fracta is high on transparency and low on liquidity. US pack and vault players are higher on liquidity and middling on transparency."></svg></div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:14px">
+    <div class="q rv"><cite>US pack and vault players</cite>Courtyard, Arena Club and Phygitals buy back in cash or stablecoin at 85–100%. Collector Crypt has the strongest verifiability: an on-chain draw that commits to every card.</div>
+    <div class="q rv"><cite>Big marketplaces and data</cite>eBay, Fanatics Collect and Alt have deep resale but no packs. Card Ladder, PriceCharting and 130point price in US dollars; none localise for Australia.</div>
+    <div class="q rv"><cite>In Australia</cite>No local digital pack and vault rival found. Local shops sell mystery slabs with no published odds and no buyback. Set beside the US players on this map, Fracta publishes more than all but one.</div>
+  </div>
+</section>
+
+
+<!-- SITE -->
+<section id="site" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">05 &middot; Condition report</div><h2>Site notes</h2></div>
+    <p>Two notes from 16 pages measured at desktop and mobile widths. Load times were taken from a US server, so Australian visitors will see better numbers.</p>
+  </div>
+  <ol class="callouts rv">
+    <li><b>Accessibility <span class="pass">Strong</span></b>Zero automated violations on 14 of 16 pages. The other two have a carousel or table that keyboard users can't scroll.</li>
+    <li><b>Pack page speed <span class="warnx">3.6 s</span></b>Main content appears at about 3.6 s against the 2.5 s "good" mark. Payments and tracking scripts load on every page, so lazy-loading the "Just pulled" carousels and loading payments only at checkout are the quick wins.</li>
+  </ol>
+</section>
+
+<section id="method" class="wrap">
+  <div class="sec-head rv">
+    <div><div class="kicker">06 &middot; Fine print</div><h2>Method and limits</h2></div>
+    <p>Read from public pack pages on 8 December 2026. No dataset is kept or published.</p>
+  </div>
+  <div class="cols3 rv" style="font-size:14px">
+    <div><b>Inferred, not confirmed</b><p>The 7% buyer uplift, the 5–10% pack take and any postage margin. The Fees Schedule is not public.</p></div>
+    <div><b>Not visible from outside</b><p>Buyback uptake, how much credit is re-spent, Fracta's own-stock share. No mystery slabs were live.</p></div>
+    <div><b>Read and computed</b><p>Odds, pools and averages were read from the pages. The FMV basis, the share of pulls below the price and the chase-card counts were computed from those figures. Some competitor figures come from third-party reviews.</p></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Martin Pham &middot; Perth, open to relocate &middot; Prepared for a conversation with Fracta. Not affiliated with Fracta or any seller on its site.</div></footer>
+
+<script>const P=[{id:"A",name:"A$15",price:15,ev:14.02,fmv:13.86,below:79.1,rem:502,close:143,tier:"Common"},{id:"B",name:"A$20",price:20,ev:19.78,fmv:18.45,below:80,rem:2837,close:902,tier:"Rare"},{id:"C",name:"A$32",price:32,ev:30.54,fmv:28.65,below:93.5,rem:142,close:41,tier:"Common"},{id:"D",name:"A$50",price:50,ev:50.33,fmv:44.92,below:71.3,rem:203,close:109,tier:"Common"},{id:"E",name:"A$60",price:60,ev:60.61,fmv:54.99,below:74.3,rem:1493,close:1095,tier:"Common"},{id:"F",name:"A$100",price:100,ev:98.65,fmv:88.64,below:70.9,rem:128,close:54,tier:"Common"},{id:"G",name:"A$100",price:100,ev:92.18,fmv:86.91,below:76.9,rem:207,close:51,tier:"Rare"},{id:"H",name:"A$100",price:100,ev:99.76,fmv:79.38,below:74.9,rem:144,close:60,tier:"Rare"},{id:"I",name:"A$100",price:100,ev:101.41,fmv:100.81,below:70.4,rem:220,close:159,tier:"Common"},{id:"J",name:"A$100",price:100,ev:98.14,fmv:78.91,below:74.7,rem:105,close:44,tier:"Common"}],OPPS=[{t:"Show both numbers: shown value and value at FMV",s:"Turn the seller-price gap into a disclosure nobody else has",e:"rare",star:1,why:"Seller-set prices lift the advertised value: up to 20.4 points on one pack. The FAQ describes values as coming from recent sales.",how:'Print the FMV-basis value next to "Avg next pull value", or cap the premium counted in EV (say FMV +25%). The maths is already done; I can share it pack by pack.'},{t:"Chase-card line",s:'"Chance any Grail is pulled before sell-out: about 1 in 90"',e:"rare",star:1,why:"Grails lead the art and the default sort, and on today's pools the expected number pulled before sell-out is 0.001 to 0.5, so they are rarely reached.",how:'Add the line to each pack, and set a listing rule such as "Grail odds × supply ≥ 0.5" before a Grail can appear in pack art.'},{t:"One source of truth for public claims",s:"A claims register checked on every release",e:"common",star:1,why:'Three pairs of pages say different things: fixed vs live odds, buyback on "all products", and what counts as a value. One more question sits behind them: whether a listing closes when a tier empties.',how:"One page mapping each public claim to its Terms clause and an owner. Cheap, and it keeps every page saying the same thing."},{t:'Exact odds open by default, plus "% of pulls below price"',s:'Put the number on "most pulls land below it"',e:"common",why:'70–94% of pulls are worth less than the price today, as on any pack with a few high-value cards. The copy already says "most"; the number makes it credible.',how:"Open the odds table by default, keep the bar as a summary, add one line with the share below price."},{t:"Close the two gaps in provable fairness",s:"External anchor and a commitment to every card",e:"epic",why:"Fracta itself says the proof doesn't pin which card sits in each slot, and that hashes aren't anchored outside the site yet.",how:"Email both hashes at checkout, publish a daily digest, and commit a per-tier root over the cards. A good joint project for the maths and engineering roles."},{t:"Make credits feel like liquidity, without making them cash",s:'A one-tap "list at FMV" next to buyback',e:"epic",why:"US rivals buy back in cash. Credits-only is the right call here, so improve the other ways out.",how:'Show "list at FMV" beside the 85% offer on the reveal screen; at 0% seller fees it beats buyback whenever a buyer exists.'},{t:"Australian FMV pages as a search engine",s:'Rank for "PSA 10 Pikachu price Australia"',e:"epic",why:'Fracta has AUD sales history no US pricing site localises. Category pages are titled "Fracta" and listings aren\'t in the sitemap.',how:"Indexable FMV pages per card and grade, product markup, share images, a published method with a confidence badge."},{t:"Pack-builder preview for sellers",s:"Help sellers build packs that sell through",e:"rare",why:"If a listing closes when one tier empties, most pools close long before sell-out. Sellers can't see that when they build.",how:'Preview FMV-basis value, how often the chase cards are reached, and "your Common tier empties after about 54 pulls" before a pack goes live.'},{t:"Speed quick wins",s:"Pack page under 2.5 s",e:"common",why:"Pack pages show main content at about 3.6 s against a 2.5 s mark, and the homepage is 4.6 MB.",how:"Lazy-load carousels, load payments at checkout only, cache anonymous content pages, fix two keyboard-scroll issues."}],tierName={common:"Common",rare:"Rare",epic:"Epic"};document.getElementById("oppList").innerHTML=OPPS.map(((e,t)=>`\n <details class="opp rv"><summary>\n   <span class="num">${String(t+1).padStart(2,"0")}</span>\n   <span><div class="ttl">${e.star?'<span class="star">&#9733;</span> ':""}${e.t}</div><div class="sub">${e.s}</div></span>\n   <span class="chip c-${e.e}"><i></i>${tierName[e.e]}</span>\n   <span class="chev"></span>\n </summary>\n <div class="inner"><div><h4>Why</h4>${e.why}</div><div><h4>What I'd do</h4>${e.how}</div></div>\n </details>`)).join("");const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");function f$(e){return"A$"+e.toFixed(2)}function evPanel(e){const t=e=>0+e/110*200,a=e.ev/e.price*100,i=e.fmv/e.price*100,s=a-i,o=s>=15;return`<div class="sm${o?" flag":""}">\n  <div class="h"><b>${e.id}</b><span>${e.name}</span></div>\n  <svg viewBox="0 0 200 74" role="img" aria-label="Pack ${e.id}: shown ${a.toFixed(1)} percent of price, at FMV ${i.toFixed(1)} percent">\n   <line x1="${t(75)}" x2="${t(75)}" y1="2" y2="50" stroke="#756e61" stroke-dasharray="2 3"/>\n   <line x1="${t(100)}" x2="${t(100)}" y1="2" y2="50" stroke="#4a453c" stroke-dasharray="3 2"/>\n   <rect class="bar-grow" data-tip="Pack ${e.id}|As shown: ${f$(e.ev)} (${a.toFixed(1)}% of price)" x="0" y="8" width="${t(a)}" height="14" rx="3" fill="#0f7a5a"/>\n   <rect class="bar-grow" data-tip="Pack ${e.id}|At FMV: ${f$(e.fmv)} (${i.toFixed(1)}% of price)" x="0" y="28" width="${t(i)}" height="14" rx="3" fill="#e07b39"/>\n   <text x="${t(75)}" y="62" text-anchor="middle" font-size="9" fill="#756e61">75</text>\n   <text x="${t(100)}" y="62" text-anchor="middle" font-size="9" fill="#4a453c">100%</text>\n  </svg>\n  <div class="foot">${a.toFixed(0)}% &rarr; <b style="color:${o?"var(--amber-ink)":"var(--ink2)"}">${i.toFixed(0)}%</b> &middot; gap ${s.toFixed(1)} pts</div>\n </div>`}function propPanel(e,t,a,i){return`<div class="sm">\n  <div class="h"><b>${e.id}</b><span>${e.name}</span></div>\n  <svg viewBox="0 0 200 40" role="img" aria-label="Pack ${e.id}: ${a}">\n   <rect x="0" y="8" width="200" height="14" rx="3" fill="#e2d9c6"/>\n   <rect class="bar-grow" data-tip="Pack ${e.id}|${a}" x="0" y="8" width="${s=t,s/100*200}" height="14" rx="3" fill="#0f7a5a"/>\n   <text x="0" y="36" font-size="9" fill="#756e61">0</text><text x="200" y="36" text-anchor="end" font-size="9" fill="#756e61">100%</text>\n  </svg>\n  <div class="foot"><b style="color:var(--ink)">${Math.round(t)}%</b> ${i}</div>\n </div>`;var s}document.getElementById("smEV").innerHTML=P.map(evPanel).join(""),document.getElementById("tEV").innerHTML="<tr><th>Pack</th><th>Price</th><th>Shown value</th><th>% of price</th><th>At FMV</th><th>% of price</th><th>Gap (pts)</th></tr>"+P.map((e=>`<tr><td>${e.id} &middot; ${e.name}</td><td>${f$(e.price)}</td><td>${f$(e.ev)}</td><td>${(e.ev/e.price*100).toFixed(1)}</td><td>${f$(e.fmv)}</td><td>${(e.fmv/e.price*100).toFixed(1)}</td><td>${((e.ev-e.fmv)/e.price*100).toFixed(1)}</td></tr>`)).join(""),document.getElementById("smBelow").innerHTML=P.map((e=>propPanel(e,e.below,`${e.below}% of pulls below ${f$(e.price)}`,"below price"))).join(""),document.getElementById("smClose").innerHTML=P.map((e=>propPanel(e,Math.min(100,e.close/e.rem*100),`About ${e.close} of ${e.rem} remaining opened before ${e.tier} runs out`,`&middot; ${e.tier} empties after ~${e.close}`))).join(""),document.getElementById("tFair").innerHTML="<tr><th>Pack</th><th>Pulls below price</th><th>Packs left</th><th>First tier to empty</th><th>Pulls until then</th><th>Share opened</th></tr>"+P.map((e=>`<tr><td>${e.id} &middot; ${e.name}</td><td>${e.below}%</td><td>${e.rem}</td><td>${e.tier}</td><td>~${e.close}</td><td>${Math.round(e.close/e.rem*100)}%</td></tr>`)).join(""),function(){const e=document.getElementById("loop"),t=e=>34+374*e,a=e=>16+118*(1-e/7.6);let i="";[1,3,5,7].forEach((e=>{i+=`<line x1="34" x2="408" y1="${a(e)}" y2="${a(e)}" stroke="#e2d9c6"/><text x="28" y="${a(e)+3}" text-anchor="end" font-size="10" fill="#756e61">${e}&times;</text>`})),[0,.25,.5,.75,1].forEach((e=>{i+=`<text x="${t(e)}" y="152" text-anchor="middle" font-size="10" fill="#756e61">${100*e}%</text>`}));let s="";for(let e=0;e<=100;e++){const i=e/100;s+=(e?"L":"M")+t(i).toFixed(1)+" "+a(1/(1-.85*i)).toFixed(1)}i+=`<path d="${s}" fill="none" stroke="#0f7a5a" stroke-width="2"/>`,[[.25,1.27],[.5,1.74],[.79,3.05],[1,6.67]].forEach((([e,s],o)=>{i+=`<circle cx="${t(e)}" cy="${a(s)}" r="5" fill="#0f7a5a" stroke="#fffdf8" stroke-width="2" data-tip="Uptake ${Math.round(100*e)}%|${s.toFixed(2)}&times; pack sales per A$1 of cash"/>`,i+=`<text x="${t(e)-(3==o?8:0)}" y="${a(s)-9}" text-anchor="${3==o?"end":"middle"}" font-size="11" font-weight="600" fill="#1d1b17">${s.toFixed(2)}&times;</text>`})),i+='<text x="408" y="128" text-anchor="end" font-size="10" fill="#756e61">buyback uptake r &rarr;</text>',e.innerHTML=i}(),function(){const e=document.getElementById("map"),t=e=>56+e/10*680,a=e=>20+352*(1-e/10);let i=`<rect x="${t(5)}" y="${a(10)}" width="${t(10)-t(5)}" height="${a(5)-a(10)}" fill="#fbeee3" opacity=".6"/>\n <rect x="${t(5)}" y="${a(5)}" width="${t(10)-t(5)}" height="${a(0)-a(5)}" fill="#eaf3ee" opacity=".7"/>\n <text x="${t(9.9)}" y="${a(9.7)}" text-anchor="end" font-size="11" fill="#9a4a17">Trusted and cash-like</text>\n <text x="${t(9.9)}" y="${a(.35)}" text-anchor="end" font-size="11" fill="#0f6b52">Trusted, credits-only: the defensible corner in AU</text>`;[0,5,10].forEach((e=>{i+=`<line x1="${t(e)}" x2="${t(e)}" y1="${a(0)}" y2="${a(10)}" stroke="#e2d9c6"/><line x1="${t(0)}" x2="${t(10)}" y1="${a(e)}" y2="${a(e)}" stroke="#e2d9c6"/>`})),i+=`<text x="${(t(0)+t(10))/2}" y="408" text-anchor="middle" font-size="12" fill="#4a453c">Verifiable transparency &rarr;  (odds, EV, provable draw, value consistency)</text>\n <text transform="translate(18 ${(a(0)+a(10))/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#4a453c">Exit liquidity &rarr;  (cash-ness, speed, depth)</text>\n <text x="${t(0)}" y="${a(0)+16}" font-size="10" fill="#756e61">low</text><text x="${t(10)}" y="${a(0)+16}" text-anchor="end" font-size="10" fill="#756e61">high</text>`,[{n:"Fracta",x:8,y:2.6,me:1,d:"Exact odds, full pool, 75% EV floor, verifiable draw. Buyback 85% in credits only, 48 h, no vault, thin catalogue."},{n:"Collector Crypt",x:9.2,y:7.4,d:"On-chain draw committing to every card. 85% buyback in stablecoin."},{n:"Courtyard",x:6.6,y:8.2,d:"States pack EV (96%). Stablecoin buyback; a third party measured it at 84.6% of FMV."},{n:"Arena Club",x:5.2,y:7.3,d:"Hit-rate bands; value is its own estimate. 90% to wallet less a 10% fee."},{n:"Phygitals",x:4,y:8.7,d:"85–100% buyback, 30-minute window. Independent returns vary widely."},{n:"eBay · Fanatics · Alt",x:2.8,y:6,sq:1,d:"Deep resale liquidity and vaults. No packs."},{n:"AU shop mystery slabs",x:1.2,y:1.1,sq:1,d:"No published odds, no buyback."}].forEach((e=>{const s=t(e.x),o=a(e.y),n=e.x>7.5,r=e.sq?`<rect x="${s-6}" y="${o-6}" width="12" height="12" rx="2" fill="#fffdf8" stroke="#756e61" stroke-width="2"/>`:`<circle cx="${s}" cy="${o}" r="${e.me?10:7}" fill="${e.me?"#0f7a5a":"#fffdf8"}" stroke="${e.me?"#fffdf8":"#e07b39"}" stroke-width="${e.me?3:2.5}"/>`;i+=`<g class="pt" data-tip="${e.n}|${e.d}" style="cursor:default"><circle cx="${s}" cy="${o}" r="18" fill="transparent"/>${r}\n   <text x="${s+(n?-16:14)}" y="${o+4}" text-anchor="${n?"end":"start"}" font-size="${e.me?14:12.5}" font-weight="${e.me?700:600}" fill="#1d1b17">${e.n}</text></g>`})),e.innerHTML=i}(),document.addEventListener("mousemove",(e=>{const t=e.target.closest("[data-tip]");if(!t)return void tip.classList.remove("on");const[a,i]=t.getAttribute("data-tip").split("|");tip.innerHTML=`<b>${a}</b>${i}`,tip.style.position="fixed";const s=Math.min(e.clientX+14,innerWidth-260);tip.style.left=s+"px",tip.style.top=e.clientY+14+"px",tip.classList.add("on")})),document.body.appendChild(tip);const io=new IntersectionObserver((e=>e.forEach((e=>{e.isIntersecting&&(e.target.classList.add("in"),io.unobserve(e.target))}))),{threshold:.12});document.querySelectorAll(".rv").forEach((e=>io.observe(e)));</script>
+<script>!function(){if(window.parent!==window){document.documentElement.classList.add("embedded");var e=function(){try{window.parent.postMessage({rh:"ready"},"*")}catch(e){}};requestAnimationFrame((function(){requestAnimationFrame(e)}))}}();</script>
+</body>
+</html>

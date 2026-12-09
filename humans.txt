@@ -1,0 +1,11 @@
+/* TEAM */
+  Operator, designer, economist, the person who answers the email: Martin Pham
+  From: Perth, Western Australia
+
+/* SITE */
+  Built: by hand, plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
+  Fonts: self-hosted, open licence.
+
+/* NOTE */
+  If you are reading humans.txt you are probably the kind of person
+  this site was built for. Try the Konami code on the home page.

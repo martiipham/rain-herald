@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-card-w="960">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sign-in card</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>.vl-si{background:color-mix(in srgb,var(--solid) 76%,transparent);border:1px solid var(--gl-bd);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur);box-shadow:var(--shadow-dialog)}.vl-sso{margin-top:24px;width:100%;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:var(--radius-sso);background:#fff;border:1px solid #747775;color:#1f1f1f;font:inherit;font-size:16px;font-weight:600;font-stretch:100%;cursor:pointer}.vl-sso:hover{background:#f2f2f2}.vl-sso-mark{width:22px;height:22px;box-sizing:border-box;border-radius:999px;border:1.5px solid #5f6368;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#1f1f1f}</style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+</head>
+<body>
+<div style="position: relative; height: 720px; overflow: hidden">
+<div class="vl-floor" aria-hidden="true" style="left: 90px; top: 612px; width: 400px; height: 40px"></div>
+<div style="position: absolute; left: 110px; top: 40px; filter: drop-shadow(0 34px 36px var(--drop))"><svg viewBox="0 0 220 360" width="340" height="556" role="img" aria-label="Sample slab 01, grade 10, drawn sample" style="display: block">
+<defs>
+<linearGradient id="si-case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.42"></stop><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.12"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.26"></stop></linearGradient>
+<linearGradient id="si-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EE"></stop><stop offset="1" stop-color="#E9E2D2"></stop></linearGradient>
+<linearGradient id="si-art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A1A12"></stop><stop offset="1" stop-color="#140807"></stop></linearGradient>
+<linearGradient id="si-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD8FF"></stop><stop offset="0.5" stop-color="#F3B6FF"></stop><stop offset="1" stop-color="#FFE39A"></stop></linearGradient>
+<radialGradient id="si-glow" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#FF9A7E" stop-opacity="0.45"></stop><stop offset="1" stop-color="#FF9A7E" stop-opacity="0"></stop></radialGradient>
+<clipPath id="si-clip"><rect x="3" y="3" width="214" height="354" rx="14"></rect></clipPath>
+<clipPath id="si-win"><rect x="42" y="137" width="136" height="104" rx="3"></rect></clipPath>
+</defs>
+<rect x="2.4" y="2.4" width="215.2" height="355.2" rx="14.6" fill="none" stroke-width="1" style="stroke: var(--slab-rim)"></rect>
+<rect x="3" y="3" width="214" height="354" rx="14" style="fill: var(--slab-case)"></rect>
+<rect x="3" y="3" width="214" height="354" rx="14" fill="url(#si-case)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.2"></rect>
+<rect x="9.5" y="9.5" width="201" height="341" rx="10" style="fill: var(--slab-inner)" stroke="#FFFFFF" stroke-opacity="0.2"></rect>
+<path d="M17 4.2h60" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.4" stroke-linecap="round" fill="none"></path>
+<path d="M4.2 17v70" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round" fill="none"></path>
+<rect x="60" y="1" width="26" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.28"></rect><rect x="134" y="1" width="26" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.28"></rect>
+<rect x="60" y="355" width="26" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.2"></rect><rect x="134" y="355" width="26" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.2"></rect>
+<rect x="18" y="18" width="184" height="66" rx="5" fill="url(#si-paper)"></rect>
+<path d="M18 25v-2a5 5 0 0 1 5 -5h174a5 5 0 0 1 5 5v2z" fill="#FF7A5C"></path>
+<text x="26" y="43" font-family="Archivo, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="0.5" fill="#141414">SAMPLE SLAB 01</text>
+<text x="26" y="54" font-family="Archivo, Arial, sans-serif" font-size="6.5" letter-spacing="0.9" fill="#55524C">DEMO SERIES &#183; SAMPLE</text>
+<g fill="#141414"><rect x="26" y="61" width="1.4" height="14"></rect><rect x="28.6" y="61" width="0.8" height="14"></rect><rect x="30.6" y="61" width="1.8" height="14"></rect><rect x="33.8" y="61" width="0.8" height="14"></rect><rect x="35.6" y="61" width="1.2" height="14"></rect><rect x="38.2" y="61" width="2" height="14"></rect><rect x="41.4" y="61" width="0.8" height="14"></rect><rect x="43.2" y="61" width="1.4" height="14"></rect><rect x="45.8" y="61" width="0.8" height="14"></rect><rect x="47.8" y="61" width="1.8" height="14"></rect><rect x="50.8" y="61" width="1" height="14"></rect><rect x="53" y="61" width="1.6" height="14"></rect></g>
+<text x="60" y="72" font-family="Archivo, Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.6" fill="#141414">CERT 0000 1234</text>
+<rect x="136" y="58" width="16" height="16" rx="2.5" fill="url(#si-holo)"></rect><rect x="139" y="61" width="10" height="10" rx="1.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="0.8"></rect>
+<rect x="160" y="30" width="34" height="46" rx="4" fill="#141414"></rect>
+<text x="177" y="41" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="5" letter-spacing="0.9" fill="#F3EDE2">GRADE</text>
+<text x="177" y="67" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="24" font-weight="800" fill="#F3EDE2">10</text>
+<rect x="22" y="94" width="176" height="250" rx="8" fill="#04060C" stroke="#000000" stroke-opacity="0.7" stroke-width="2"></rect>
+<rect x="23" y="95" width="174" height="248" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"></rect>
+<rect x="31" y="103" width="158" height="232" rx="7" fill="#F1ECE0"></rect>
+<rect x="37" y="109" width="146" height="220" rx="4" fill="url(#si-art)"></rect>
+<rect x="42" y="114" width="136" height="18" rx="3" fill="#000000" fill-opacity="0.38" stroke="#FF9A7E" stroke-opacity="0.5" stroke-width="0.6"></rect>
+<text x="49" y="126.5" font-family="Archivo, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">Sample slab 01</text>
+<circle cx="168" cy="123" r="5" fill="#FF9A7E"></circle>
+<rect x="42" y="137" width="136" height="104" rx="3" fill="#000000" fill-opacity="0.3" stroke="#FF9A7E" stroke-opacity="0.55" stroke-width="0.7"></rect>
+<rect x="42" y="137" width="136" height="104" rx="3" fill="url(#si-glow)"></rect>
+<g clip-path="url(#si-win)"><g transform="translate(110 189) scale(0.75) translate(-100 -180)"><g transform="translate(100 180)" fill="none" stroke="#FF9A7E" stroke-width="0.91"><circle r="56"></circle><circle r="52" stroke-opacity="0.4"></circle><ellipse rx="52" ry="17" transform="rotate(0)"></ellipse><ellipse rx="52" ry="17" transform="rotate(15)"></ellipse><ellipse rx="52" ry="17" transform="rotate(30)"></ellipse><ellipse rx="52" ry="17" transform="rotate(45)"></ellipse><ellipse rx="52" ry="17" transform="rotate(60)"></ellipse><ellipse rx="52" ry="17" transform="rotate(75)"></ellipse><ellipse rx="52" ry="17" transform="rotate(90)"></ellipse><ellipse rx="52" ry="17" transform="rotate(105)"></ellipse><ellipse rx="52" ry="17" transform="rotate(120)"></ellipse><ellipse rx="52" ry="17" transform="rotate(135)"></ellipse><ellipse rx="52" ry="17" transform="rotate(150)"></ellipse><ellipse rx="52" ry="17" transform="rotate(165)"></ellipse><circle r="5" fill="#FF9A7E" stroke="none"></circle></g></g></g>
+<rect x="42" y="246" width="136" height="62" rx="3" fill="#FFFFFF" fill-opacity="0.08" stroke="#FF9A7E" stroke-opacity="0.35" stroke-width="0.6"></rect>
+<rect x="50" y="256" width="112" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.55"></rect><rect x="50" y="266" width="120" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.4"></rect><rect x="50" y="276" width="84" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.4"></rect>
+<text x="50" y="299" font-family="Archivo, Arial, sans-serif" font-size="6" font-weight="600" letter-spacing="1" fill="#FFFFFF" fill-opacity="0.8">DEMO SERIES &#183; 01/12</text>
+<text x="110" y="321" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="5" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.7">SAMPLE ART &#183; NOT A REAL CARD</text>
+<g clip-path="url(#si-clip)"><polygon points="128,0 172,0 70,360 26,360" fill="#FFFFFF" fill-opacity="0.09"></polygon><polygon points="186,0 196,0 94,360 84,360" fill="#FFFFFF" fill-opacity="0.06"></polygon><polygon points="0,300 0,360 60,360" fill="#FFFFFF" fill-opacity="0.05"></polygon></g>
+</svg></div>
+<section class="vl-si" aria-labelledby="si-title" style="position: absolute; left: 380px; top: 56px; width: 460px; border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 32px 36px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px"><span class="vl-bar" style="width: 64px" aria-hidden="true"><i style="width: 50%"></i></span><span style="font-size: 14px; font-weight: 600; color: var(--body)">Step 1 of 2</span></div>
+<h1 id="si-title" class="display-card vl-wide" style="margin-top: 16px">Sign in or create an account</h1>
+<button type="button" class="vl-sso"><span aria-hidden="true" class="vl-sso-mark"></span>Continue with a sign-in provider</button>
+<div style="margin: 24px 0; display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--quiet)"><span style="flex: 1; height: 1px; background: var(--line-2)"></span>or<span style="flex: 1; height: 1px; background: var(--line-2)"></span></div>
+<label for="si-email" class="vl-label">Email address</label>
+<input id="si-email" class="vl-field" type="email" autocomplete="email" placeholder="Your email address" style="margin-top: 8px">
+<div style="margin-top: 16px; display: flex"><span class="vl-main-wrap" style="flex: 1"><button type="button" class="vl-main" style="width: 100%; justify-content: space-between">Email me a sign-in code<span class="vl-main-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4.5 12h14"></path><path d="M13 6.5 18.5 12 13 17.5"></path></svg></span></button></span></div>
+</div>
+<div style="padding: 20px 36px 24px; background: var(--solid); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px">
+<p class="meta">With a sign-in provider we receive your name and email address. Nothing else.</p>
+<p class="meta vl-body">You will be asked to confirm you are 18 or over before your first purchase. A provider account does not prove your age.</p>
+</div>
+</section>
+</div>
+<script>!function(){if(window.parent!==window){var n=+document.documentElement.getAttribute("data-card-w")||960;t(),window.addEventListener("resize",t)}function t(){document.documentElement.style.zoom=Math.min(1,window.innerWidth/n)}}();</script>
+<script>!function(){if(window.parent!==window){document.documentElement.classList.add("embedded");var e=!1;requestAnimationFrame((function(){requestAnimationFrame(t)})),setTimeout(t,1500);try{window.dispatchEvent(new Event("resize"))}catch(e){}}function t(){if(!e){e=!0;try{window.parent.postMessage({rh:"ready"},"*")}catch(e){}}}}();</script>
+</body>
+</html>

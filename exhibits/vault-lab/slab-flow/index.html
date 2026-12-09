@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Vault Lab · Slab flow</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>:root{--bg:#f6f7f9;--surface:#ffffff;--fg:#16202c;--muted:#5a6676;--line:#d9dee6;--accent:#b4410f;--accent-soft:#fbe9df;--built:#1f7a4d;--built-bg:#e3f4ea;--dbonly:#9a6100;--dbonly-bg:#fdf1d8;--designed:#2d5fa8;--designed-bg:#e4ecf9;--missing:#a3263a;--missing-bg:#fae3e7;--lane:#eef1f5;--font-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;--font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11161d;--surface:#18202a;--fg:#e6ebf1;--muted:#9aa6b5;--line:#2b3542;--accent:#f08a4b;--accent-soft:#3a2418;--built:#5fcf95;--built-bg:#183126;--dbonly:#f0b955;--dbonly-bg:#352a14;--designed:#86aef0;--designed-bg:#1a2a42;--missing:#f08a9a;--missing-bg:#3a1b22;--lane:#1c2530;color-scheme:dark}}:root[data-theme=dark]{--bg:#11161d;--surface:#18202a;--fg:#e6ebf1;--muted:#9aa6b5;--line:#2b3542;--accent:#f08a4b;--accent-soft:#3a2418;--built:#5fcf95;--built-bg:#183126;--dbonly:#f0b955;--dbonly-bg:#352a14;--designed:#86aef0;--designed-bg:#1a2a42;--missing:#f08a9a;--missing-bg:#3a1b22;--lane:#1c2530;color-scheme:dark}body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0));padding-right:max(16px,env(safe-area-inset-right,0));padding-block:28px 56px}.wrap{max-width:980px;margin:0 auto;display:grid;gap:40px}h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700;letter-spacing:-.01em}h2{font-size:1.35rem;font-weight:600}h3{font-size:1.02rem;font-weight:600}p{margin:0;max-width:68ch}code,.mono{font-family:var(--font-mono);font-size:.88em}code{background:var(--lane);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}section{display:grid;gap:14px;min-width:0}header{display:grid;gap:12px}.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.85rem}.lede{font-size:1.05rem}.legend{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.s-built{color:var(--built);background:var(--built-bg)}.s-dbonly{color:var(--dbonly);background:var(--dbonly-bg)}.s-designed{color:var(--designed);background:var(--designed-bg)}.s-missing{color:var(--missing);background:var(--missing-bg)}.blockers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.blocker{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}.blocker p{font-size:.92rem;color:var(--muted)}.gate{background:var(--accent-soft);border-radius:8px;padding:12px 16px;font-size:.93rem}.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}.scroll-hint{font-size:.8rem;color:var(--muted)}#lane-svg{display:block;min-width:880px;width:100%;height:auto}.steps{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:8px}.step{display:grid;grid-template-columns:2.4rem 1fr;gap:4px 12px;padding:14px 16px;border-top:1px solid var(--line)}.step:first-child{border-top:0}.step .n{font-family:var(--font-mono);font-size:.85rem;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}.step .body{display:grid;gap:6px;min-width:0}.step .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.step .lane{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.step p{font-size:.93rem}.step .hold{font-size:.85rem;color:var(--muted)}.step .hold b{color:var(--fg);font-weight:600}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}.panel ul,.panel ol{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.93rem}.filename{font-family:var(--font-mono);font-size:.95rem;background:var(--lane);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:nowrap}.filename .g{color:var(--accent)}.filename .c{color:var(--designed)}.filename .v{color:var(--built)}.table-box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}thead th{border-top:0;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500;background:var(--lane)}tbody th{font-weight:600;white-space:nowrap}td.num{font-variant-numeric:tabular-nums}ol.order{margin:0;padding-left:1.3em;display:grid;gap:10px}ol.order li{padding-left:4px}.foot{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}@media (max-width:520px){body{font-size:14.5px}.step{grid-template-columns:1.8rem 1fr;padding:12px}}html.embedded header .eyebrow,html.embedded header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html.embedded .foot{display:none}html.embedded body{padding-block:20px 40px}</style>
+<script>window.parent!==window&&document.documentElement.classList.add("embedded");</script>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Vault Lab · operations map</span>
+  <h1>Slab flow: purchase to collector</h1>
+  <p class="lede">Buy slabs, sort them into lots, photograph them, link each image to its spreadsheet row, value each slab, assign slabs to pools and then to buyers. This page shows what is built, what is only designed, what is missing, and what is holding each step.</p>
+  <div class="meta">
+    <span>A planning map with sample data. Nothing is for sale.</span>
+  </div>
+  <div class="legend" aria-label="Status key">
+    <span class="pill s-built">Built</span>
+    <span class="pill s-dbonly">DB only</span>
+    <span class="pill s-designed">Designed</span>
+    <span class="pill s-missing">Missing</span>
+  </div>
+</header>
+
+<section aria-labelledby="h-short">
+  <h2 id="h-short">Why it isn't automatic yet</h2>
+  <p>Every step is already designed. Three gaps stop it running as one automatic flow:</p>
+  <div class="blockers">
+    <div class="blocker">
+      <h3>No screen joins the pieces</h3>
+      <p>The database can take a lot sheet and match scans to rows. Nothing in the staff app calls those functions yet. The first release of the operator console adds the upload screen.</p>
+    </div>
+    <div class="blocker">
+      <h3>No licensed price feed</h3>
+      <p>Today a person types a value into the slab page. The planned house index starts from staff-entered comparable sales, which still need a trial on a small test batch of slabs.</p>
+    </div>
+    <div class="blocker">
+      <h3>Pools are picked by hand</h3>
+      <p>The pool commit step checks a list of slabs a person picks; it does not choose them. The automatic planner and refill exist only on paper, and their rules are not settled.</p>
+    </div>
+  </div>
+  <div class="gate"><b>Above all of this:</b> nothing can be sold until the legal and payment approvals are given.</div>
+</section>
+
+<section aria-labelledby="h-lanes">
+  <h2 id="h-lanes">Who does what</h2>
+  <p class="scroll-hint">Each column is a role. Each box is a step, labelled with its status. Scroll sideways on a phone.</p>
+  <div class="scroll">
+    <svg id="lane-svg" viewBox="0 0 900 900" role="img" aria-labelledby="lane-title lane-desc">
+      <title id="lane-title">Swimlane of the Vault Lab slab flow</title>
+      <desc id="lane-desc">Fourteen steps across five roles, from purchase to refill, each labelled with its status.</desc>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="h-steps">
+  <h2 id="h-steps">Step by step</h2>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section aria-labelledby="h-tag">
+  <h2 id="h-tag">Linking images to spreadsheet rows</h2>
+  <p>Each slab already carries three identifiers. Linking images to rows means reading them, not inventing a new tag.</p>
+  <div class="two">
+    <div class="panel">
+      <h3>The three identifiers</h3>
+      <ul>
+        <li><b>Grader + cert number.</b> Printed on the grader's label and unique in the database. Read it from the label's QR or barcode, from the file name, or from the printed label.</li>
+        <li><b>The vault tag</b> (<code>VL-7K3M-9Q2D</code>). A QR on the vault's own sleeve label, scanned at filing, counts, picks and dispatch.</li>
+        <li><b>Image hash</b> (SHA-256). Catches duplicate images and serves as evidence.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>The matching rule</h3>
+      <div class="filename" aria-label="Example file name">VL-L0042/<span class="g">psa</span>-<span class="c">81234567</span>_<span class="v">front</span>.jpg</div>
+      <ol>
+        <li>The <b>name</b> must match a row with that grader and cert in that lot.</li>
+        <li>A <b>model reads the label</b> in the image and compares it with the row. A file named for the wrong slab fails here.</li>
+        <li><b>Closing the batch</b> lists rows with no scan and scans with no row.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3><span class="pill s-missing">Missing</span> before it works end to end</h3>
+      <ul>
+        <li>An upload screen: drag in images, and each is matched by file name</li>
+        <li>A file-name parser and its error report</li>
+        <li>A worker that runs the label read and records the result</li>
+        <li>A field that records which view each scan shows</li>
+        <li><b>A hand-off nobody has specified.</b> Lot scans and a slab's own photos are separate records, and no document says how one becomes the other or whether staff photograph twice.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Idea: start from the cert number</h3>
+      <p>Some graders publish a lookup that returns a card's details from the cert alone: year, set, card number, grade and label type.</p>
+      <ul>
+        <li>The sheet could need only grader, cert and cost, with the rest filled in from the lookup and checked against what was typed.</li>
+        <li>Scanning the label's QR fills in the cert, so nobody types it.</li>
+        <li><b>Limits:</b> terms and call limits are unconfirmed. Not every grader offers a lookup. A matching cert does not prove the slab in hand is real.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-value">
+  <h2 id="h-value">Valuing each slab</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Values are typed in by hand today</h3>
+      <ul>
+        <li>No licensed price feed with strong Australian coverage was found. Several public sources restrict commercial use.</li>
+        <li>The first candidate to trial prices a graded slab only from recorded sales of that exact slab. Its Australian coverage is unknown, so it is tested on a small batch first.</li>
+        <li>Staff-entered comparable sales are the fallback. They cost staff time every week, which is why the trial comes first.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>The draw does not depend on the pool model</h3>
+      <p>The draw is uniform over the slots still available, from a committed seed. Nobody chooses who gets which slab. The planner can be built on test values now, but it cannot plan a real pool until the pool model is settled.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-order">
+  <h2 id="h-order">Suggested order</h2>
+  <ol class="order">
+    <li><b>Run a small test batch end to end</b> with a sample lot, scans and comparable sales. It measures intake time and price movement.</li>
+    <li><b>Build the upload screen.</b> This adds the lot upload with preview, file-name image matching and the lots view, so steps 3 to 5 run from a screen for the first time.</li>
+    <li><b>Decide the lot scan to slab photo hand-off</b> and add the label-reading worker. Consider starting intake from the cert number.</li>
+    <li><b>Trial the price feed on the same batch</b>, then decide: license it, or knowingly accept staff-entered comparable sales.</li>
+    <li><b>Settle the pool model</b>, then build the planner, go-live and refill.</li>
+    <li>All of this runs alongside the legal and payment approvals. Those decide when anything is sold.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <span>This page adds no new rules. It brings together what the product's design documents and code say.</span>
+</footer>
+
+</div>
+
+<script>!function(){var e=["Purchasing","Intake staff","System","Second person","Buyer"],t={built:"Built",dbonly:"DB only",designed:"Designed",missing:"Missing"},a=[{lane:0,s:"designed",t:"Purchase recorded",d:"Price, place, date, invoice and inbound costs.",h:"The import does not take purchase-source fields yet."},{lane:0,s:"designed",t:"Sorted into a lot",d:"A lot reference plus a price group (a staff sorting label, not a tier).",h:""},{lane:1,s:"dbonly",t:"Lot sheet uploaded",d:"A spreadsheet with grader, cert, card, set, grade and cost. A repeat upload writes nothing, and one bad row means nothing is written.",h:"No upload screen yet."},{lane:1,s:"built",t:"Photos taken",d:"Front, back, raking-light shots, UV and a label close-up. Any photo that shows the vault's own QR tag is refused.",h:"The photo gate is built. A fixed camera rig would shorten intake for each slab; it is not bought."},{lane:1,s:"dbonly",t:"Images matched to rows",d:"The file name psa-81234567_front.jpg must match a row, and a model then reads the label to confirm it.",h:"No file-name parser, label-reading worker or view field yet."},{lane:1,s:"built",t:"Authenticate + vault tag",d:"Cert check: grader record, then QR or barcode, then label read. Any disagreement quarantines the slab; a duplicate cert is treated as a possible fake.",h:"Built for one slab at a time. Batch authentication records come later."},{lane:2,s:"designed",t:"Value each slab",d:"A house index of Australian sold prices plus an outside figure, flagged when the two disagree. Daily reprice, with regular re-checks.",h:"No licensed source. Today a person types the value into the slab page."},{lane:2,s:"designed",t:"Market check",d:"Landed cost against the house index: a flag above one threshold and a hard cap above another.",h:""},{lane:2,s:"designed",t:"Plan the launch pool",d:"Fit the value bands, fill oldest stock first, spread the top slabs, swap until the average value of a draw is in range. Nobody picks slabs by hand.",h:"The built commit step takes a hand-picked list. The planner's rules are not settled."},{lane:3,s:"built",t:"Two people approve",d:"The requester and the approver must be different people.",h:""},{lane:3,s:"designed",t:"Scheduled go-live",d:"Opens at a set time; can be cancelled before then.",h:"Waits on sign-off of the pool plan."},{lane:4,s:"built",t:"Pay → draw",d:"The server draws uniformly over the slots still available, from a committed seed. Staff cannot choose the order.",h:"Payments are a demo card until the approvals are given."},{lane:4,s:"built",t:"Vault · ship · trade-in",d:"Keep it in the vault, ship it, or trade it in for store credit, never cash.",h:"The tax treatment of trade-in credit is not settled."},{lane:4,s:"designed",t:"Refill",d:"One slab added per case drawn: from the band furthest below its share, the slab longest in the queue.",h:"A refill changes a published, finite list. It needs its own disclosure rule before it is built."}],r=document.getElementById("steps");a.forEach((function(a,n){var s=document.createElement("div");s.className="step",s.innerHTML='<span class="n">'+String(n+1).padStart(2,"0")+'</span><div class="body"><div class="top"><h3></h3><span class="pill s-'+a.s+'">'+t[a.s]+'</span><span class="lane"></span></div><p class="d"></p>'+(a.h?'<p class="hold"><b>Holding it:</b> <span></span></p>':"")+"</div>",s.querySelector("h3").textContent=a.t,s.querySelector(".lane").textContent=e[a.lane],s.querySelector(".d").textContent=a.d,a.h&&(s.querySelector(".hold span").textContent=a.h),r.appendChild(s)}));var n="http://www.w3.org/2000/svg",s=document.getElementById("lane-svg"),o=900/e.length,l=o-16,i=46+58*a.length+14;function d(e,t,a){var r=document.createElementNS(n,e);for(var o in t)r.setAttribute(o,t[o]);return null!=a&&(r.textContent=a),s.appendChild(r),r}s.setAttribute("viewBox","0 0 900 "+i);var h=document.createElementNS(n,"defs");function c(e){var t=a[e];return{x:t.lane*o+8,y:46+58*e+6,cx:t.lane*o+o/2}}h.innerHTML='<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--muted)"/></marker>',s.appendChild(h),e.forEach((function(e,t){d("rect",{x:t*o+2,y:2,width:o-4,height:i-4,rx:6,style:"fill:"+(t%2?"var(--surface)":"var(--lane)")}),d("text",{x:t*o+o/2,y:26,"text-anchor":"middle",style:"fill:var(--muted);font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase"},e.toUpperCase())}));for(var p=0;p<a.length-2;p++){var u=c(p),f=c(p+1),y=u.y+42,g=f.y;d("path",{d:u.cx===f.cx?"M"+u.cx+","+y+" L"+f.cx+","+(g-1):"M"+u.cx+","+y+" L"+u.cx+","+(y+6)+" L"+f.cx+","+(y+6)+" L"+f.cx+","+(g-1),"marker-end":"url(#arr)",style:"fill:none;stroke:var(--muted);stroke-width:1.2"})}var v=c(11),m=c(13);d("path",{d:"M"+(v.x+l)+","+(v.y+21)+" L896,"+(v.y+21)+" L896,"+(m.y+21)+" L"+(m.x+l+1)+","+(m.y+21),"marker-end":"url(#arr)",style:"fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3"});var b=c(12),x=c(5),k=2*o;d("path",{d:"M"+b.x+","+(b.y+21)+" L"+k+","+(b.y+21)+" L"+k+","+(x.y+21)+" L"+(x.x+l+1)+","+(x.y+21),"marker-end":"url(#arr)",style:"fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3"}),d("text",{x:k+6,y:b.y+21-5,style:"fill:var(--accent);font:500 10px var(--font-mono)"},"trade-in, back to authentication"),a.forEach((function(e,a){var r=c(a);d("rect",{x:r.x,y:r.y,width:l,height:42,rx:6,style:"fill:var(--"+e.s+"-bg);stroke:var(--"+e.s+");stroke-width:1.2"}),d("text",{x:r.x+8,y:r.y+17,style:"fill:var(--fg);font:600 11.5px var(--font-body)"},a+1+" · "+e.t),d("text",{x:r.x+8,y:r.y+33,style:"fill:var(--"+e.s+");font:500 9.5px var(--font-mono);letter-spacing:.04em"},t[e.s].toUpperCase())})),d("text",{x:892,y:m.y+42+12,"text-anchor":"end",style:"fill:var(--accent);font:500 10px var(--font-mono)"},"refill after each order")}();</script>
+<script>!function(){if(window.parent!==window){document.documentElement.classList.add("embedded");var e=!1;requestAnimationFrame((function(){requestAnimationFrame(t)})),setTimeout(t,1500);try{window.dispatchEvent(new Event("resize"))}catch(e){}}function t(){if(!e){e=!0;try{window.parent.postMessage({rh:"ready"},"*")}catch(e){}}}}();</script>
+</body>
+</html>
