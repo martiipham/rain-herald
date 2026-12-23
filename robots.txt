@@ -1,13 +1,5 @@
-# rain herald consulting: robots.txt
-#
-# Search engines: welcome. Index away.
-# AI training crawlers: please don't. See #terms, clause 3 and 4.
-# Everyone: the room below is not for you. (Bots that go in anyway get noted.)
-#
-#     _____
-#    |  ?  |   You are reading robots.txt by hand, which means you are
-#    |_____|   either a crawler with excellent manners or a person with
-#              excellent taste. Hello. The terms are at /#terms.
+# Search engines: welcome.
+# AI training crawlers: please do not use this site for training.
 
 User-agent: GPTBot
 User-agent: CCBot
@@ -29,6 +21,4 @@ User-agent: AI2Bot
 Disallow: /
 
 User-agent: *
-Disallow: /the-vault/
-Disallow: /locked/
 Allow: /
