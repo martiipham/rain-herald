@@ -1,7 +1,9 @@
-# rain herald consulting, by Martin Pham
+# Martin Pham, visual resume
 
-Portfolio site. Static files, no build step, nothing loaded from other sites.
+My resume site: projects, experience and resumes. One static page, no build step.
 
 Live: https://martiipham.github.io/rain-herald/
 
-Code and content: all rights reserved, see the Terms page on the site. Fonts are under the SIL Open Font License (see fonts/). KaTeX is MIT licensed.
+The earlier version of this site is kept in the git history under the tag `old-site-2026-12-23`.
+
+Code and content: all rights reserved.
