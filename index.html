@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="silver" data-cover="alone">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1288,6 +1288,107 @@ td,th{overflow-wrap:break-word}
 .cseq li.prob{border-color:light-dark(#b4231866,#f26d5b66)}
 .cseq li.rule i{color:var(--bg2)}
 .cseq li.dar i{background:light-dark(#6d28d9,#a78bfa);color:light-dark(#fff,#0a1628)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&text=next%2C%20how%20I%20got%20hereFORGE%20decides%20say%20hello&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="foil/raindrop-2000.webp" imagesrcset="foil/raindrop-1100.webp 1100w,foil/raindrop-2000.webp 2000w" imagesizes="(max-width:1180px) 100vw,80vw">
+<style id="foil">
+/* ===== Silver look: foil, inked line, torn edges and handwriting from the Rain Herald reports ===== */
+:root{--paper:light-dark(#f7f8fa,#03060c);--paper2:light-dark(#eef1f6,#0a1628);--navy:#0a1628;--ink3:light-dark(#1d5fd1,#60a5fa);
+ --silver:linear-gradient(90deg,#6f8098,#c9d3df 14%,#fff 24%,#b4c0ce 36%,#6f8098 47%,#d3dce7 60%,#fff 71%,#95a3b6 84%,#6f8098);--torn:44px}
+:root:not([data-look=silver]) .fo{display:none!important}
+:root[data-look=silver] .fld{--ink3:#60a5fa}
+
+/* cover: the raindrop opens the page */
+:root[data-look=silver] .hero.fld{clip-path:none;background-image:none}
+:root[data-look=silver] .hero .glow,:root[data-look=silver] .hero .rain{display:none}
+.fo-art{position:absolute;z-index:-1;top:0;right:0;width:min(84%,1560px);aspect-ratio:2776/1716;pointer-events:none}
+.fo-art img,.fo-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+:root[data-look=silver][data-cover=alone] .hero .wrap{grid-template-columns:minmax(0,1fr);align-content:center}
+:root[data-look=silver][data-cover=alone] .hero .wrap>div:first-child>:not(.figs){max-width:min(500px,46%)}
+@media(min-width:1181px){:root[data-look=silver][data-cover=alone] .fo-art{width:min(80%,1080px);-webkit-mask-image:linear-gradient(90deg,#0000 20%,#000 46%);mask-image:linear-gradient(90deg,#0000 20%,#000 46%)}}
+:root[data-look=silver][data-cover=alone] .hero h1{font-size:clamp(44px,5.4vw,76px)}
+@media(min-width:1181px){:root[data-look=silver][data-cover=behind] .fo-art{width:min(92%,1700px);-webkit-mask-image:linear-gradient(90deg,#0000 32%,#000 60%);mask-image:linear-gradient(90deg,#0000 32%,#000 60%)}}
+:root[data-look=silver] .hero .kick{text-wrap:balance;line-height:1.5}
+:root[data-look=silver] .hero .wrap{padding-bottom:calc(clamp(40px,6vw,88px) + var(--torn))}
+@media(max-width:1180px){
+ .fo-art,:root[data-look=silver][data-cover=behind] .fo-art{width:100%}
+ :root[data-look=silver] .hero .wrap{min-height:0!important;padding-top:min(54vw,480px)!important}
+ :root[data-look=silver][data-cover=alone] .hero .wrap>div:first-child>:not(.figs){max-width:620px}
+}
+/* the project window, in a fine silver edge */
+:root[data-look=silver] .win{border:1.5px solid transparent;background:linear-gradient(#0a1022,#0a1022) padding-box,linear-gradient(118deg,#6f8098,#fff 18%,#95a3b6 34%,#5d6b80 52%,#e8edf3 70%,#8492a6) border-box;box-shadow:0 34px 60px -30px #000b}
+:root[data-look=silver] .stage::before{display:none}
+.fo-builds .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.fo-builds .stage{max-width:none}
+.band.fo-builds{padding-block:clamp(44px,5.2vw,78px)}
+.fo-builds:not(:has(.stage)){display:none}
+@media(max-width:960px){.fo-builds .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* swell band and torn edges */
+.fo-swell{position:absolute;left:0;right:0;height:clamp(68px,8.4vw,112px);z-index:0;overflow:hidden;pointer-events:none}
+.fo-swell img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fo-stop{top:0}
+.fo-sfoot{bottom:0}
+.fo-stop img{-webkit-mask-image:linear-gradient(#000 58%,#0000);mask-image:linear-gradient(#000 58%,#0000)}
+.fo-sfoot img{-webkit-mask-image:linear-gradient(#0000,#000 46%);mask-image:linear-gradient(#0000,#000 46%)}
+:root[data-look=silver] .fo-hasfoot.fld{clip-path:none;padding-bottom:calc(clamp(68px,8.4vw,112px) + 22px)!important}
+:root[data-look=silver] .fo-hasfoot.fld:is(.dh,.rh,.ah){padding-bottom:clamp(60px,8vw,104px)!important}
+:root[data-look=silver] .fo-hastop.fld{padding-top:calc(clamp(68px,8.4vw,112px) + clamp(40px,5vw,72px))}
+:root[data-look=silver] .fo-tornfoot.fld{clip-path:none}
+:root[data-look=silver] .fo-tornfoot.fld.band{padding-bottom:calc(var(--sec) + var(--torn)*.5)}
+.fo-tear{position:absolute;left:0;height:var(--torn);width:max(100%,1440px);display:block;pointer-events:none;overflow:visible}
+.fo-tt{top:-1px}.fo-tb{bottom:-1px}
+:root[data-look=silver] .fo-torntop.fld{padding-top:calc(var(--sec) + var(--torn)*.5)}
+
+/* the inked line */
+:root[data-look=silver] :is(.fo-inked){position:relative}
+.fo-ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.fo-ink path,.fo-u path,.fo-arrow path{fill:none;stroke:var(--ink3);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1199px){.fo-ink:not(.fo-inkend){display:none}}
+.fo-uw{position:relative;white-space:nowrap;display:inline-block}
+.fo-u{position:absolute;left:-3%;bottom:-.2em;width:106%;height:.36em;overflow:visible}
+.fo-u path{stroke:#60a5fa;stroke-width:3;vector-effect:non-scaling-stroke}
+/* handwriting: large enough to read at arm's length on a phone */
+.fo-hand{font:400 clamp(27px,2.4vw,32px)/1.1 "Nanum Pen Script","Segoe Print","Bradley Hand",cursive;color:var(--ink3);letter-spacing:.01em}
+button.fo-hand{display:flex;align-items:center;gap:10px;margin:clamp(24px,3vw,40px) 0 0 auto;padding:8px 4px;min-height:44px;border:0;background:none;cursor:pointer;text-align:left}
+button.fo-hand:hover .fo-arrow{transform:translateX(5px)}
+.fo-arrow{width:40px;height:16px;flex:none;overflow:visible;transition:transform .2s}
+
+/* career: the report's page marker, one side silver, turning one side a step */
+:root[data-look=silver] .tlx-ms::before{background:var(--ink3);height:3px;border-radius:2px;top:30.5px}
+.fo-mk{display:contents}
+:root[data-look=silver] .fo-mk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center;margin-top:18px;max-width:880px}
+:root[data-look=silver] .fo-mk .tlx-p{margin-top:0;max-width:none}
+.fo-m{position:relative;width:96px;height:96px}
+.fo-m svg{width:100%;height:100%;display:block}
+.fo-ring{transition:transform .7s cubic-bezier(.3,.9,.3,1);transform:rotate(calc(var(--n,0)*45deg))}
+.fo-m b{position:absolute;inset:0;display:grid;place-items:center;font:600 29px/1 "Inter",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ms .fo-d{display:none}
+:root[data-look=silver] .ms .fo-d{display:block;width:22px;height:22px;overflow:visible;transition:transform .2s}
+:root[data-look=silver] .ms>i{display:none}
+:root[data-look=silver] .ms:hover .fo-d{transform:scale(1.2)}
+:root[data-look=silver] .ms[aria-pressed=true] .fo-d{transform:scale(1.5)}
+.fo-d .e{fill:none;stroke:light-dark(#5d6b80,#aebccd);stroke-width:1.5}
+.fo-d .l{fill:light-dark(#c3cdd9,#fff)}.fo-d .b0{fill:#145ca3}.fo-d .b1{fill:#2f74d0}
+.fo-d .fo-c{fill:var(--paper)}
+.ms[aria-pressed=true] .fo-d .fo-c{fill:var(--ink3)}
+@media(max-width:720px){
+ :root[data-look=silver] .fo-mk{display:contents}.fo-m{display:none}
+ :root[data-look=silver] .tlx-ms::before{width:3px;height:auto;top:12px;left:10.5px}
+ :root[data-look=silver] .ms .fo-d,:root[data-look=silver] .ms[aria-pressed=true] .fo-d{position:absolute;left:0;top:2px;width:24px;height:24px;transform:none}
+}
+
+/* last band: the line narrows to the thickness of the octagon's wall, turns silver and becomes its bottom side */
+.fo-ink .fo-tp{stroke:none}
+.fo-end{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-top:clamp(28px,3.4vw,48px);height:60px}
+.fo-end .fo-r{width:56px;height:56px;flex:none;position:relative;z-index:1}
+.fo-end button.fo-hand{margin:0;padding:4px 6px;position:absolute;right:76px;bottom:9px}
+
+/* small repairs that go with it */
+:root[data-look=silver][data-pal=rh] .btn.g{background:linear-gradient(180deg,#8fc0ff,#60a5fa 55%,#4a8fe8)}
+:root[data-look=silver] .idx .st{white-space:normal}
+@media(forced-colors:active){.fo-art,.fo-swell,.fo-tear,.fo-ink{display:none}}
+@media print{.fo:not(.fo-builds){display:none!important}:root[data-look=silver] .fo-mk{display:contents!important}:root[data-look=silver] .ms>i{display:block!important}}
 </style>
 </head>
 <body>
@@ -3305,6 +3406,138 @@ S.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0,dy=
 S.addEventListener("pointercancel",()=>{x0=null});
 window.addEventListener("hashchange",()=>{if(D.open)D.close()});
 })()}catch(e){}
+</script>
+<script id="foil-js">
+/* Silver look, drawn from the Rain Herald report parts. Everything here is added on top of the page:
+   take out the #foil style, this script and data-look on <html>, and the page is as it was. */
+const FOIL=(()=>{
+const S=[[0,"#2b3648"],[.3,"#5d6b80"],[.58,"#95a3b6"],[.8,"#d3dbe5"],[1,"#ffffff"]];
+const B=[[0,"#0b2350"],[.3,"#164a94"],[.58,"#3b82e0"],[.8,"#a9cbfa"],[1,"#f3f8ff"]];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const ramp=(t,R)=>{t=Math.max(0,Math.min(1,t));for(let i=1;i<R.length;i++){const[a,p]=R[i-1],[b,q]=R[i];if(t<=b){const k=(t-a)/(b-a),P=hx(p),Q=hx(q);return "#"+P.map((u,j)=>Math.round(u+(Q[j]-u)*k).toString(16).padStart(2,"0")).join("")}}return R[R.length-1][1]};
+const f=v=>+v.toFixed(2),pts=L=>L.map(p=>f(p[0])+","+f(p[1])).join(" ");
+const ngon=(n,a)=>{const R=a/Math.cos(Math.PI/n);return Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n-Math.PI/2+(n===8?Math.PI/8:0);return [R*Math.cos(t),R*Math.sin(t)]})};
+const lg=(id,a,b,st)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}">${st.map(([o,c])=>`<stop offset="${f(o)}" ${/^l/.test(c)?`style="stop-color:${c}"`:`stop-color="${c}"`}/>`).join("")}</linearGradient>`;
+const ld=(a,b)=>a===b?a:`light-dark(${a},${b})`;
+// the silver edge: bevelled bars, mitred at the corners, each with its own run of light
+const edge=(n,a,w,u,flip,rim)=>{const A=ngon(n,a),C=ngon(n,a-w),[dk,md,br]=rim;let d="",o="";
+ for(let i=0;i<n;i++){const j=(i+1)%n,h=!!(i%2)!==!!flip?.33:.67;d+=lg(u+i,A[i],A[j],[[0,dk],[h-.2,md],[h,br],[h+.16,md],[1,dk]]);o+=`<polygon points="${pts([A[i],A[j],C[j],C[i]])}" fill="url(#${u+i})"/>`}
+ return [d,o]};
+const NAVY=["#5f6f86","#aebccd","#ffffff"],ANY=[ld("#3f4d63",NAVY[0]),ld("#8492a6",NAVY[1]),ld("#dbe3ec",NAVY[2])];
+// page marker: a ring of cut facets, one of them silver. The ring turns one side a step, so --n drives it
+const marker=(n,u)=>{const a=n===8?46:43.3,q=a*(n===8?.665:.618),A=ngon(n,a),C=ngon(n,q),R=50,arcs=8;let d="",o="";
+ for(let i=0;i<n;i++){const j=(i+1)%n,g=Math.min(i,n-i),lit=g===0,L=n===8?[.9,.34,.24,.18,.34][g]:[.9,.30,.16,.34][g],P=[A[i],A[j],C[j],C[i]];
+  d+=lit?lg(u+"g"+i,A[i],A[j],[[0,ld("#7c8a9e","#b9c6d6")],[.382,ld("#b9c5d3","#ffffff")],[.618,ld("#eef3f8","#ffffff")],[1,ld("#a3b0c1","#cfd9e5")]]):lg(u+"g"+i,A[i],A[j],[[0,ramp(L+.14,B)],[.382,ramp(L+.03,B)],[1,ramp(L-.17,B)]]);
+  d+=`<clipPath id="${u}c${i}"><polygon points="${pts(P)}"/></clipPath>`;
+  o+=`<polygon points="${pts(P)}" fill="url(#${u}g${i})"/><g clip-path="url(#${u}c${i})" fill="none" stroke="${lit?"#8492a6":ramp(L+.3,B)}" stroke-width="${f(R/arcs*(lit?.24:.36))}" opacity=".75">`;
+  for(let k=1;k<arcs;k++)o+=`<circle cx="${f(A[i][0])}" cy="${f(A[i][1])}" r="${f(R*(k+.5)/arcs)}"/>`;
+  o+="</g>"}
+ const e1=edge(n,a+1.6,3.6,u+"o",0,ANY),e2=edge(n,q+1.6,2.9,u+"i",1,ANY);
+ return `<svg viewBox="-52 -52 104 104" aria-hidden="true"><defs>${d+e1[0]+e2[0]}</defs><g class="fo-ring">${o}</g>${e1[1]}${e2[1]}</svg>`};
+// the r is the logo's own path, cut along its centre line
+const k=1.25,D=k/Math.SQRT2,T=k*Math.tan(Math.PI/8),MID=[[8,20],[8,8],[14,8],[17,11]],O1=[[8-k,20+k],[8-k,8-k],[14+T,8-k],[17+2*D,11]],O2=[[8+k,20+k],[8+k,8+k],[14-T,8+k],[17,11+2*D]],X0=8-k,X1=17+2*D,Y0=8-k,Y1=20+k;
+const rmark=(x,y,h,u)=>{const s=h/(Y1-Y0),cx=(X0+X1)/2,cy=(Y0+Y1)/2,M=p=>[x+(p[0]-cx)*s,y+(p[1]-cy)*s],q=Math.SQRT1_2;let d="",o="";
+ [[[O1[0],O1[1],MID[1],MID[0]],-1,0],[[O1[1],O1[2],MID[2],MID[1]],0,-1],[[O1[2],O1[3],MID[3],MID[2]],q,-q],[[MID[0],MID[1],O2[1],O2[0]],1,0],[[MID[1],MID[2],O2[2],O2[1]],0,1],[[MID[2],MID[3],O2[3],O2[2]],-q,q],[[O1[0],MID[0],O2[0]],0,1],[[O1[3],O2[3],MID[3]],q,q]].forEach(([P,nx,ny],i)=>{const L=.5+.46*Math.pow(.5+.5*(nx*-.53+ny*-.85),.9),Q=P.map(M),g=u+"f"+i;d+=lg(g,Q[0],Q[1],[[0,ramp(L-.1,S)],[.618,ramp(L+.08,S)],[1,ramp(L-.03,S)]]);o+=`<polygon points="${pts(Q)}" fill="url(#${g})" stroke="url(#${g})" stroke-width="${f(.05*s)}" stroke-linejoin="round"/>`});
+ return [d,o]};
+const calm=(n,a,u)=>[`<radialGradient id="${u}n" gradientUnits="userSpaceOnUse" cx="${f(-a*.3)}" cy="${f(-a*.5)}" r="${f(a*1.7)}"><stop offset="0" stop-color="#16345f"/><stop offset="1" stop-color="#0a1628"/></radialGradient>`,`<polygon points="${pts(ngon(n,a))}" fill="url(#${u}n)"/>`];
+const seal=(v,u)=>{const n=8,a=46,L=[calm(n,a,u),rmark(a*.055,a*.03,a*1.1,u),edge(n,a+1.4,3.5,u+"e",0,NAVY)];
+ return `<svg viewBox="-56 -56 112 112" aria-hidden="true"><defs>${L.map(x=>x[0]).join("")}</defs>${L.map(x=>x[1]).join("")}</svg>`};
+// small marker for the points on the timeline
+const dot=n=>{const A=ngon(n,9),C=ngon(n,5.2);return `<svg viewBox="-12 -12 24 24" aria-hidden="true"><g class="fo-ring">${A.map((p,i)=>`<polygon points="${pts([p,A[(i+1)%n],C[(i+1)%n],C[i]])}" class="${i?"b"+(i%2):"l"}"/>`).join("")}</g><polygon class="fo-c" points="${pts(ngon(n,5.4))}"/><polygon class="e" points="${pts(ngon(n,9.6))}"/></svg>`};
+return {marker,seal,dot}})();
+(()=>{
+const R=document.documentElement,V=document.getElementById("view");if(!V)return;
+const calmMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches||R.dataset.motion==="none";
+const el=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild};
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let uid=0;
+// a torn edge, 1440 x 44. at "t" the paper above lies on this band; at "b" the page below shows under it
+const tear=(at,fill,seed)=>{const r=rnd(seed),E=[],M=[];let q=0,m=3;const up=seed%2;
+ for(let x=0;x<=1440;x+=4){q=q*.86+(r()-.5)*3.4;m=Math.max(1.6,Math.min(6.5,m+(r()-.5)*1.5));const y=(up?13+x/1440*13:26-x/1440*13)+q+(r()-.5)*1.7;E.push([x,y]);M.push([x,y+m])}
+ const P=L=>L.map(p=>p[0]+" "+p[1].toFixed(1)).join("L"),back=L=>P([...L].reverse()),g="ft"+(++uid);
+ const body=at==="t"?`M0 0L${P(E)}L1440 0Z`:`M0 44L${P(E)}L1440 44Z`;
+ return el(`<svg class="fo fo-tear fo-t${at}" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${g}"><stop offset="0" stop-color="#93a2b6"/><stop offset=".12" stop-color="#eef2f7"/><stop offset=".24" stop-color="#fff"/><stop offset=".4" stop-color="#b4c0ce"/><stop offset=".55" stop-color="#e3e9f0"/><stop offset=".7" stop-color="#fff"/><stop offset=".86" stop-color="#a3b0c1"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient></defs><path d="${body}" style="fill:${fill}"/><path d="M${P(E)}L${back(M.map(p=>[p[0],p[1]+5]))}Z" fill="#000" opacity=".16"/><path d="M${P(E)}L${back(M)}Z" fill="url(#${g})"/></svg>`)};
+const paperOf=s=>!s?"var(--paper)":s.classList.contains("fld")?"var(--navy)":s.classList.contains("alt")?"var(--paper2)":"var(--paper)";
+const swell=c=>el(`<div class="fo fo-swell fo-s${c}" aria-hidden="true"><img src="foil/swell-1200.webp" srcset="foil/swell-1200.webp 1200w,foil/swell-2400.webp 2400w" sizes="100vw" alt="" data-z12="1" loading="lazy" decoding="async"></div>`);
+const arrow='<svg class="fo-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 9C10 6.500 22 7.500 37 8M30 2.500C32.500 5 35 7 38 8C35 9.500 32 11.500 30.500 14"/></svg>';
+const next=(from,words,to)=>{if(!from||!to)return;const b=el(`<button type="button" class="fo fo-hand">${words}${arrow}</button>`);b.addEventListener("click",()=>{const h=to.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}to.scrollIntoView({behavior:calmMotion()?"auto":"smooth",block:"start"})});from.append(b)};
+
+function cover(H){
+ H.prepend(el(`<div class="fo fo-art" aria-hidden="true"><img src="foil/raindrop-2000.webp" srcset="foil/raindrop-1100.webp 1100w,foil/raindrop-2000.webp 2000w" sizes="(max-width:1180px) 100vw,80vw" alt="" data-z12="1" fetchpriority="high" decoding="async"><svg viewBox="0 0 2776 1716"><defs><linearGradient id="foglint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="url(#foglint)"><ellipse cx="1716" cy="1062" rx="497" ry="117" stroke-width="9"/><path d="M1961 0L1716 1062" stroke-width="7"/></g></svg></div>`));
+ H.append(tear("b","var(--paper)",7));
+ // underline the figure that matters most
+ const p=H.querySelector(".pitch"),t=p&&p.firstChild,k=t&&t.nodeType===3?t.data.indexOf("$450K+"):-1;
+ if(k>=0){const w=t.splitText(k);w.splitText(6);const s=el('<span class="fo-uw"></span>');w.replaceWith(s);s.append(w,el('<svg class="fo fo-u" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 7C20 3.500 46 4 66 5.500S92 7.500 99 4.500"/></svg>'))}
+ const tr=V.querySelector(".trust");
+ if(tr)tr.after(el('<section class="band alt fo fo-builds"><div class="wrap"><div><h2>A look at the builds</h2><p>Screens from my own projects. Open any one for the full story.</p></div></div></section>'));
+}
+// the project window sits in the cover, or in its own band under it
+function place(){const s=V.querySelector(".stage"),H=V.querySelector(".hero .wrap"),b=V.querySelector(".fo-builds .wrap");if(!s||!H||!b)return;
+ const to=R.dataset.look==="silver"&&(R.dataset.cover==="alone"||innerWidth<=560)?b:H;if(s.parentNode!==to)to.append(s)}
+
+function career(T){
+ const panel=T.querySelector(".tlx-p");if(!panel||T.querySelector(".fo-mk"))return;
+ const box=el('<div class="fo-mk"></div>');panel.before(box);
+ const m=el(`<div class="fo fo-m" aria-hidden="true">${FOIL.marker(8,"mk"+(++uid))}<b></b></div>`);box.append(m,panel);
+ T.querySelectorAll(".ms").forEach((b,i)=>{const d=el(`<span class="fo fo-d" aria-hidden="true" style="--n:${i}">${FOIL.dot(8)}</span>`);b.querySelector("i").after(d)});
+ let last=null;
+ const set=()=>{const on=T.querySelector('.ms[aria-pressed="true"]');if(!on)return;const n=+on.dataset.ms;if(n===last)return;last=n;m.style.setProperty("--n",n);m.querySelector("b").textContent=n+1};
+ set();new MutationObserver(set).observe(T.querySelector(".tlx-ms"),{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+}
+
+function closing(S){
+ if(S.querySelector(".fo-end"))return;
+ const e=el(`<div class="fo fo-end"><button type="button" class="fo-hand" data-contact>say hello</button>${FOIL.seal("calm","se").replace("<svg ",`<svg class="fo-r" `)}</div>`);
+ S.querySelector(".wrap").append(e);S.classList.add("fo-torntop","fo-inked");S.append(tear("t",paperOf(S.previousElementSibling),4),el('<svg class="fo fo-ink fo-inkend" aria-hidden="true"><defs><linearGradient id="fotp" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".45" stop-color="#aebccd"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#5f6f86"/></linearGradient></defs><path/><path class="fo-tp" fill="url(#fotp)"/></svg>'));
+}
+
+// the inked line: one path a band, redrawn when the band changes size
+const wob=(x,a,b)=>{let d="";for(let y=a;y<b;){const n=Math.min(b,y+150);d+=`C${x+1.300} ${(y+(n-y)*.33).toFixed(1)} ${x-1.300} ${(y+(n-y)*.66).toFixed(1)} ${x} ${n.toFixed(1)}`;y=n}return d};
+const draw=S=>{const v=S.querySelector(":scope>.fo-ink");if(!v||R.dataset.look!=="silver")return;const raw=v.getBoundingClientRect();if(!raw.width)return;
+ const z=S.offsetWidth?S.getBoundingClientRect().width/S.offsetWidth:1,box=q=>{const c=q.getBoundingClientRect();return{left:c.left/z,top:c.top/z,width:c.width/z,height:c.height/z}},b=box(v); // very wide screens zoom the page
+ const w=S.querySelector(".wrap"),cs=getComputedStyle(w),r=box(w),x=Math.round(r.left-b.left+parseFloat(cs.paddingLeft)-28),wide=innerWidth>=1200,H=b.height;let d;
+ if(v.classList.contains("fo-inkend")){const k=box(S.querySelector(".fo-r"));if(!k.width)return;
+  const u=k.width/112,y=k.top-b.top+k.height/2+45.65*u,e=k.left-b.left+k.width/2-19*u,h=1.75*u,q=e-Math.min(170,b.width*.3),down=wide&&V.querySelector(".hero"),x0=down?x+58:-4;
+  d=(down?`M${x} 0${wob(x,0,y-54)}C${x} ${y-14} ${x+16} ${y} ${x+58} ${y}`:`M-4 ${y}`)+`C${x0+(q-x0)*.3} ${y+3} ${x0+(q-x0)*.7} ${y-2.5} ${q} ${y}`;
+  const g=v.querySelector("#fotp"),p=v.querySelector(".fo-tp");g.setAttribute("x1",q);g.setAttribute("x2",e);p.setAttribute("d",`M${q-1} ${y-1.3}L${e} ${y-h}L${e} ${y+h}L${q-1} ${y+1.3}Z`)}
+ else{const o=v.dataset.loop?Math.min(H-60,+v.dataset.loop):0;d=o?`M${x} 0${wob(x,0,o)}C${x+1} ${o+17} ${x-9} ${o+21} ${x-14} ${o+15}C${x-20} ${o+7} ${x-13} ${o-3} ${x-6} ${o+1}C${x+2} ${o+6} ${x} ${o+20} ${x} ${o+36}${wob(x,o+36,H)}`:`M${x} 0${wob(x,0,H)}`}
+ v.querySelector("path").setAttribute("d",d)};
+let ro=null;
+function ink(){
+ if(V.querySelector(".hero"))[...V.children].forEach((S,i)=>{if(S.tagName!=="SECTION"||S.querySelector(":scope>.fo-ink"))return;S.classList.add("fo-inked");S.append(el(`<svg class="fo fo-ink" aria-hidden="true" data-loop="${S.querySelector(".tlx")?150:""}"><path/></svg>`))});
+ if(ro)ro.disconnect();ro=new ResizeObserver(L=>L.forEach(e=>draw(e.target)));V.querySelectorAll(".fo-inked").forEach(S=>ro.observe(S));
+}
+const redraw=()=>V.querySelectorAll(".fo-inked").forEach(draw);
+addEventListener("resize",()=>place());
+
+function dress(){
+ if(!V.firstElementChild||V.querySelector(":scope>.fo-done"))return;
+ V.append(el('<i class="fo-done" hidden></i>'));
+ const H=V.querySelector(".hero"),all=[...V.querySelectorAll(":scope>section")];
+ const last=all[all.length-1];
+ if(H)cover(H);
+ const head=all[0];
+ if(!H&&head&&head.classList.contains("fld")){const e=tear("b",paperOf(head.nextElementSibling),5);
+  // the wave opens the main pages; every other page gets the torn edge alone
+  if(/^#(work|cases|experience|research)$/.test(location.hash)){head.classList.add("fo-hasfoot");const w=swell("foot");w.append(e);head.append(w)}else{head.classList.add("fo-tornfoot");head.append(e)}}
+ const t=V.querySelector(".teaser");if(t){t.classList.add("fo-hastop");const w=swell("top");w.append(tear("t",paperOf(t.previousElementSibling),2));t.prepend(w)}
+ V.querySelectorAll(".tlx").forEach(career);
+ if(last&&last.classList.contains("fld")&&last.querySelector(".contact"))closing(last);
+ if(H){const c=V.querySelector(".tlx"),cb=c&&c.closest("section"),hb=V.querySelector("#lanep");
+  next(hb&&hb.closest(".wrap"),"next, how I got here",cb);next(c&&c.closest(".wrap"),"next, how FORGE decides",t)}
+ place();ink();redraw();
+}
+// light runs along the silver ring with the pointer, or with the scroll on a phone
+let gx=.62,gq=0;const glint=()=>{gq=0;const g=document.getElementById("foglint");if(g)g.setAttribute("gradientTransform",`translate(${Math.round(900+gx*1100)} 0)`)};
+const ask=v=>{gx=Math.max(0,Math.min(1,v));if(!gq)gq=requestAnimationFrame(glint)};
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!calmMotion()&&scrollY<innerHeight)ask(e.clientX/innerWidth)},{passive:true});
+addEventListener("scroll",()=>{if(!calmMotion()&&scrollY<innerHeight&&matchMedia("(hover:none)").matches)ask(.35+scrollY/innerHeight)},{passive:true});
+
+new MutationObserver(()=>{dress();glint()}).observe(V,{childList:true});
+dress();glint();
+new MutationObserver(()=>{place();redraw()}).observe(R,{attributes:true,attributeFilter:["data-look","data-cover"]});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
+})();
 </script>
 </body>
 </html>
