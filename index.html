@@ -1389,6 +1389,8 @@ button.fo-hand:hover .fo-arrow{transform:translateX(5px)}
 :root[data-look=silver] .idx .st{white-space:normal}
 @media(forced-colors:active){.fo-art,.fo-swell,.fo-tear,.fo-ink{display:none}}
 @media print{.fo:not(.fo-builds){display:none!important}:root[data-look=silver] .fo-mk{display:contents!important}:root[data-look=silver] .ms>i{display:block!important}}
+/* Case study titles are <header> elements, and the page hides its own top bar with a bare `header{display:none}` on wide screens and in print. */
+.cs>header{display:block!important;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;margin-bottom:18px}
 </style>
 </head>
 <body>
