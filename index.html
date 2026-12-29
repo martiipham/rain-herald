@@ -3518,7 +3518,7 @@ const draw=S=>{const v=S.querySelector(":scope>.fo-ink");if(!v||R.dataset.look!=
  const z=S.offsetWidth?S.getBoundingClientRect().width/S.offsetWidth:1,box=q=>{const c=q.getBoundingClientRect();return{left:c.left/z,top:c.top/z,width:c.width/z,height:c.height/z}},b=box(v); // very wide screens zoom the page
  const w=S.querySelector(".wrap"),cs=getComputedStyle(w),r=box(w),x=Math.round(r.left-b.left+parseFloat(cs.paddingLeft)-28),wide=innerWidth>=1200,H=b.height;let d;
  if(v.classList.contains("fo-inkend")){const k=box(S.querySelector(".fo-r"));if(!k.width)return;
-  const u=k.width/112,y=k.top-b.top+k.height/2+43.96*u,e=k.left-b.left+k.width/2-26*u,h=3.44*u,q=e-Math.min(170,b.width*.3),down=wide&&V.querySelector(".hero"),x0=down?x+58:-4;
+  const u=k.width/112,sn=t=>Math.round(t*z*devicePixelRatio)/devicePixelRatio/z,y=sn(k.top)-sn(b.top)+k.height/2+43.96*u,e=k.left-b.left+k.width/2-26*u,h=3.44*u,q=e-Math.min(170,b.width*.3),down=wide&&V.querySelector(".hero"),x0=down?x+58:-4;
   d=(down?`M${x} 0${wob(x,0,y-54)}C${x} ${y-14} ${x+16} ${y} ${x+58} ${y}`:`M-4 ${y}`)+`C${x0+(q-x0)*.3} ${y+3} ${x0+(q-x0)*.7} ${y-2.5} ${q} ${y}`;
   const T=v.querySelectorAll(".fo-tp");v.querySelectorAll("linearGradient").forEach(g=>{g.setAttribute("x1",q);g.setAttribute("x2",e)});[-1,1].forEach((s,i)=>T[i].setAttribute("d",`M${q-1} ${y+.05*-s}L${q-1} ${y+1.3*s}L${e} ${y+h*s}L${e} ${y+.05*-s}Z`))}
  else{const o=v.dataset.loop?Math.min(H-60,+v.dataset.loop):0;d=o?`M${x} 0${wob(x,0,o)}C${x+1} ${o+17} ${x-9} ${o+21} ${x-14} ${o+15}C${x-20} ${o+7} ${x-13} ${o-3} ${x-6} ${o+1}C${x+2} ${o+6} ${x} ${o+20} ${x} ${o+36}${wob(x,o+36,H)}`:`M${x} 0${wob(x,0,H)}`}
