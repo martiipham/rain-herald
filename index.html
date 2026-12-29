@@ -1396,6 +1396,8 @@ button.fo-hand:hover .fo-arrow{transform:translateX(5px)}
 /* the floating Contact button steps aside when it would cover figures or contact details; it keeps its place, so nothing jumps */
 .fab8{transition:opacity .18s,visibility .18s,transform .18s,background .15s}
 .fab8.fo-away{opacity:0;visibility:hidden;pointer-events:none}
+/* with the Contact button out of the way, "back to top" takes its corner, clear of the footer's words */
+.fab8.fo-away~.up9{bottom:calc(var(--tab) + 16px)!important}
 </style>
 </head>
 <body>
@@ -3507,7 +3509,7 @@ function career(T){
 function closing(S){
  if(S.querySelector(".fo-end"))return;
  const e=el(`<div class="fo fo-end"><button type="button" class="fo-hand" data-contact>say hello</button>${FOIL.seal("calm","se").replace("<svg ",`<svg class="fo-r" `)}</div>`);
- S.querySelector(".wrap").append(e);S.classList.add("fo-torntop","fo-inked");S.append(tear("t",paperOf(S.previousElementSibling),4),el(`<svg class="fo fo-ink fo-inkend" aria-hidden="true"><defs>${[["#becad8","#fbfcfd"],["#aebccd","#9faec1"]].map(([a,b],i)=>`<linearGradient id="fotp${i}" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".2" stop-color="#60a5fa"/><stop offset=".72" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}</defs><path/><path class="fo-tp" fill="url(#fotp0)"/><path class="fo-tp" fill="url(#fotp1)"/></svg>`));
+ S.querySelector(".wrap").append(e);S.classList.add("fo-torntop","fo-inked");S.append(tear("t",paperOf(S.previousElementSibling),4),el(`<svg class="fo fo-ink fo-inkend" aria-hidden="true"><defs>${[["#becad8","#fbfcfd"],["#aebccd","#9faec1"]].map(([a,b],i)=>`<linearGradient id="fotp${i}" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".2" stop-color="#60a5fa"/><stop offset=".72" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}</defs><path/><path class="fo-tp" style="fill:url(#fotp0)"/><path class="fo-tp" style="fill:url(#fotp1)"/></svg>`));
 }
 
 // the inked line: one path a band, redrawn when the band changes size
